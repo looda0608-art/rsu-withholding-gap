@@ -191,7 +191,7 @@
 
   function drawCard(r) {
     var c = $("exportCanvas"), g = c.getContext("2d");
-    var W = 1080, H = 1350, fam = '-apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+    var W = 1080, H = 1350, fam = '-apple-system, "Segoe UI", "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif';
     var grad = g.createLinearGradient(0, 0, W, H);
     grad.addColorStop(0, "#0b1e3f"); grad.addColorStop(1, "#08343a");
     g.fillStyle = grad; g.fillRect(0, 0, W, H);
@@ -226,16 +226,16 @@
       ["1040-ES per quarter", money(r.plan.perQuarter)],
       ["Extra W-4 per paycheck", money(r.plan.perPaycheck)]
     ];
-    var y = 596;
+    var y = 566;
     rows.forEach(function (row) {
       g.fillStyle = "rgba(255,255,255,.07)";
-      roundRect(g, 92, y, W - 184, 74, 16); g.fill();
-      g.fillStyle = "#a9bfe0"; g.font = "600 25px " + fam;
-      g.fillText(row[0], 120, y + 48);
-      var size = fitFont(g, row[1], W - 320, 32, "800", fam);
+      roundRect(g, 92, y, W - 184, 72, 16); g.fill();
+      g.fillStyle = "#a9bfe0"; g.font = "600 24px " + fam;
+      g.fillText(row[0], 120, y + 46);
+      var size = fitFont(g, row[1], W - 320, 31, "800", fam);
       g.fillStyle = "#ffffff"; g.font = "800 " + size + "px " + fam;
-      g.fillText(row[1], W - 120 - g.measureText(row[1]).width, y + 49);
-      y += 86;
+      g.fillText(row[1], W - 120 - g.measureText(row[1]).width, y + 47);
+      y += 80;
     });
 
     g.fillStyle = "#7f9dc4"; g.font = "400 22px " + fam;
