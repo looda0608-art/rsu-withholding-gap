@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RSU Withholding Gap &amp; Safe Harbor Calculator 2026–2027 — LoodaTools</title>
+<meta name="description" content="See what your RSU, NSO and ESPP income really costs after the flat 22% withholding — and the exact IRS safe-harbor payment that avoids the underpayment penalty.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://loodatools.com/rsu-withholding-gap/">
+<meta name="theme-color" content="#f5f7fb">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LoodaTools">
+<meta property="og:title" content="RSU withholding gap &amp; safe harbor calculator — 2026 and 2027">
+<meta property="og:description" content="The 22% flat rate is not your tax. See the real rate on your vest, the gap against what payroll kept, and the safe-harbor payment that stops the Form 2210 penalty.">
+<meta property="og:url" content="https://loodatools.com/rsu-withholding-gap/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://loodatools.com/rsu-withholding-gap/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RSU withholding gap and safe harbor calculator">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="RSU withholding gap &amp; safe harbor — 2026 / 2027">
+<meta name="twitter:description" content="RSU, NSO and ESPP income after the flat 22%: the real rate, the gap, and the safe-harbor number.">
+<meta name="twitter:image" content="https://loodatools.com/rsu-withholding-gap/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232563eb'/%3E%3Cpath d='M9 22V10m0 6h14m0-6v12' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=20261216b">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://loodatools.com/rsu-withholding-gap/#app",
+      "name": "RSU / NSO / ESPP Withholding Gap & Safe Harbor Calculator",
+      "url": "https://loodatools.com/rsu-withholding-gap/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "description": "Compares the true federal, payroll and state tax on RSU vesting, NSO exercise and ESPP sale income for tax year 2026 or 2027 with the flat 22% supplemental withholding employers use, and computes the IRC 6654 safe-harbor target, the Form 2210 penalty risk and the quarterly estimated payment or W-4 extra withholding that closes the gap.",
+      "isAccessibleForFree": true,
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "featureList": [
+        "2026 and 2027 federal brackets, standard deduction and 0/15/20% gain bands",
+        "22% supplemental withholding and the mandatory 37% above $1,000,000",
+        "Social Security wage base $184,500 (2026) and $192,300 (2027)",
+        "Additional Medicare 0.9% and 3.8% net investment income tax",
+        "California 10.23% and New York 11.70% supplemental rates, plus no-tax states",
+        "IRC 6654 safe harbor: 90% current, 100% prior, 110% above $150,000 AGI",
+        "Quarterly 1040-ES amount and W-4 Step 4(c) per-paycheck amount"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Web tools", "item": "https://loodatools.com/" },
+        { "@type": "ListItem", "position": 2, "name": "RSU withholding gap calculator", "item": "https://loodatools.com/rsu-withholding-gap/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why is only 22% withheld when my RSUs vest?",
+          "acceptedAnswer": { "@type": "Answer", "text": "RSU vesting, non-qualified option spread and ESPP disqualifying-disposition income are supplemental wages. Employers may withhold federal income tax on them at a flat 22% instead of the rate your bracket implies, which is a safe simplification for payroll and a problem for anyone in the 24% bracket or above. The difference is not lost, it is deferred into an April balance due." }
+        },
+        {
+          "@type": "Question",
+          "name": "When does the mandatory 37% rate apply?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Above $1,000,000 of supplemental wages in a calendar year the employer must withhold at 37% on the excess, whether or not you filed a W-4 claiming exemption. Below that line the 22% flat rate is optional, and many employers use aggregate withholding instead, which can land anywhere between your bracket and the flat rate." }
+        },
+        {
+          "@type": "Question",
+          "name": "What exactly is the safe harbor?",
+          "acceptedAnswer": { "@type": "Answer", "text": "You avoid the IRC 6654 underpayment penalty if withholding plus timely estimated payments reach the smaller of 90% of this year's total tax or 100% of last year's total tax, and 110% of last year's tax when last year's AGI was above $150,000, or $75,000 for a married person filing separately. There is also a de minimis rule: if the balance due after withholding is under $1,000, no penalty applies whatever the percentages say." }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I owe the 3.8% net investment income tax on RSU income?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Not on the vesting itself. RSU and option income is wages, not net investment income, so section 1411 does not reach it. The surtax does reach the capital gain when you sell the shares, and the part of a qualifying ESPP disposition that is long-term gain, once MAGI passes $200,000 single, $250,000 joint or $125,000 separate. This page applies it only to the gain portion." }
+        },
+        {
+          "@type": "Question",
+          "name": "Who withholds the extra 0.9% Medicare tax?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Your employer must withhold the additional 0.9% once your wages pass $200,000 in the year, regardless of your filing status. Your actual liability threshold is $250,000 for a joint return and $125,000 for married filing separately, so a two-earner couple can be under-withheld even though each employer did its job, and a single high earner can be over-withheld on the same rule." }
+        },
+        {
+          "@type": "Question",
+          "name": "Qualifying versus disqualifying ESPP — how is the gain split?",
+          "acceptedAnswer": { "@type": "Answer", "text": "A qualifying disposition, held more than two years from grant and one year from purchase, makes the lesser of the discount or the actual gain ordinary income and the rest long-term capital gain. A disqualifying disposition sold soon after purchase is almost entirely ordinary compensation income. This calculator estimates the qualifying split as 15% ordinary and 85% long-term gain; your Form 3922 carries the exact numbers." }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I sell shares to cover the gap?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Many plans sell a slice of the vested shares to cover withholding, which is why your share count is lower than the grant. If your plan withholds at 22% and you are in the 32% bracket, that slice is too small. Selling more shares in the same year adds capital gain or loss of its own, so compare the after-tax cash rather than the share count, and remember that a same-day sale of newly vested shares is usually a small gain or loss." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the calculator include state tax?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes, as a flat marginal rate you can edit, with the statutory supplemental rate pre-filled for California at 10.23% on stock options and bonuses, New York at 11.70%, and zero for Washington, Texas and Florida. Real state tax is graduated, and New York City and Yonkers add local tax, so move the marginal rate to your own bracket if you know it." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T49T0RE5WC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T49T0RE5WC');
+</script>
+</head>
+<body>
+<a class="skip" href="#calculator">Skip to the calculator</a>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="https://loodatools.com/" aria-label="LoodaTools home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="currentColor" opacity=".12"/><path d="M9 22V10m0 6h14m0-6v12" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg>
+      <span>Looda<b>Tools</b></span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#calculator">Calculator</a>
+      <a href="#method">Method</a>
+      <a href="#example">Example</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch between light and dark">◐ Theme</button>
+  </div>
+</header>
+
+<main>
+<section class="hero wrap">
+  <p class="eyebrow">Equity compensation · United States · tax years 2026 and 2027</p>
+  <h1>Payroll kept <em>22%</em>. Your bracket says otherwise.</h1>
+  <p class="lede">
+    RSU vesting, option exercise and ESPP income arrive as supplemental wages, and most employers withhold a flat
+    22% of federal income tax on them. If you are in the 24%, 32% or 35% bracket, that leaves a gap that turns up
+    as an April balance due and, once it is large enough, a Form 2210 underpayment penalty. This page prices the
+    gap with the whole stack — brackets, the Social Security cap, additional Medicare, the 3.8% surtax and state
+    tax — and hands you the safe-harbor number that stops the penalty.
+  </p>
+  <div class="badges">
+    <span class="badge">No login</span>
+    <span class="badge">Runs in your browser</span>
+    <span class="badge">IRC §6654 safe harbor</span>
+    <span class="badge">2026 / 2027 rates</span>
+  </div>
+</section>
+
+<section class="layout wrap" id="calculator">
+  <form class="panel" id="inputs" autocomplete="off" novalidate>
+    <h2>Your numbers</h2>
+    <p class="hint">Everything runs locally. Nothing you type leaves the page.</p>
+
+    <div class="field">
+      <span class="label" id="yearLabel">Tax year</span>
+      <div class="seg" role="radiogroup" aria-labelledby="yearLabel">
+        <label><input type="radio" name="year" value="2026"><span>2026</span></label>
+        <label><input type="radio" name="year" value="2027" checked><span>2027</span></label>
+      </div>
+    </div>
+
+    <div class="field">
+      <span class="label" id="statusLabel">Filing status</span>
+      <div class="seg" role="radiogroup" aria-labelledby="statusLabel">
+        <label><input type="radio" name="status" value="single"><span>Single</span></label>
+        <label><input type="radio" name="status" value="mfj" checked><span>Married filing jointly</span></label>
+        <label><input type="radio" name="status" value="mfs"><span>Married filing separately</span></label>
+        <label><input type="radio" name="status" value="hoh"><span>Head of household</span></label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="salary">Base salary — W-2 wages without the equity ($)</label>
+      <input id="salary" type="number" min="0" step="1000" value="220000" inputmode="numeric">
+      <p class="hint">Salary only. The equity below is stacked on top of it.</p>
+    </div>
+
+    <div class="row2">
+      <div class="field">
+        <label for="rsu">RSU vesting value ($/yr)</label>
+        <input id="rsu" type="number" min="0" step="1000" value="120000" inputmode="numeric">
+        <p class="hint" id="rsuHint"></p>
+      </div>
+      <div class="field">
+        <label for="vestFreq">Vesting frequency</label>
+        <select id="vestFreq">
+          <option value="12">Monthly</option>
+          <option value="4" selected>Quarterly</option>
+          <option value="2">Twice a year</option>
+          <option value="1">Once a year</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row2">
+      <div class="field">
+        <label for="nso">NSO spread exercised ($)</label>
+        <input id="nso" type="number" min="0" step="1000" value="0" inputmode="numeric">
+        <p class="hint">Market value minus strike, at exercise.</p>
+      </div>
+      <div class="field">
+        <label for="espp">ESPP gain on sale ($)</label>
+        <input id="espp" type="number" min="0" step="500" value="15000" inputmode="numeric">
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="esppType">ESPP disposition</label>
+      <select id="esppType">
+        <option value="qualifying" selected>Qualifying — held 2 years from grant, 1 year from purchase</option>
+        <option value="disqualifying">Disqualifying — sold soon after purchase</option>
+      </select>
+    </div>
+
+    <div class="row2">
+      <div class="field">
+        <label for="state">State</label>
+        <select id="state">
+          <option value="CA" selected>California</option>
+          <option value="NY">New York</option>
+          <option value="WA">Washington — no wage tax</option>
+          <option value="TX">Texas — no income tax</option>
+          <option value="FL">Florida — no income tax</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="whRate">Federal withholding on equity (%)</label>
+        <input id="whRate" type="number" min="0" max="50" step="0.5" value="22" inputmode="decimal">
+        <p class="hint">22% flat, 37% mandatory above $1M.</p>
+      </div>
+    </div>
+
+    <details class="fold" id="more">
+      <summary>State rates, prior-year tax and payments already made</summary>
+      <div class="row2">
+        <div class="field">
+          <label for="stateWh">State withholding on equity (%)</label>
+          <input id="stateWh" type="number" min="0" max="20" step="0.01" value="10.23" inputmode="decimal">
+          <p class="hint" id="stateWhHint"></p>
+        </div>
+        <div class="field">
+          <label for="stateRate">Your marginal state rate (%)</label>
+          <input id="stateRate" type="number" min="0" max="20" step="0.1" value="9.3" inputmode="decimal">
+          <p class="hint" id="stateRateHint"></p>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="priorTax">Prior-year total tax ($)</label>
+          <input id="priorTax" type="number" min="0" step="500" value="52000" inputmode="numeric">
+          <p class="hint">Form 1040 line 24 last year.</p>
+        </div>
+        <div class="field">
+          <label for="priorAGI">Prior-year AGI ($)</label>
+          <input id="priorAGI" type="number" min="0" step="1000" value="350000" inputmode="numeric">
+          <p class="hint">Above $150,000 moves the safe harbor to 110%.</p>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="paid">Withholding + estimates paid ($)</label>
+          <input id="paid" type="number" min="0" step="500" value="48000" inputmode="numeric">
+          <p class="hint">Everything withheld so far, salary included.</p>
+        </div>
+        <div class="field">
+          <label for="paychecks">Paychecks left this year</label>
+          <input id="paychecks" type="number" min="1" max="52" step="1" value="12" inputmode="numeric">
+        </div>
+      </div>
+      <div class="field">
+        <label for="itemized">Itemised deduction, if higher ($)</label>
+        <input id="itemized" type="number" min="0" step="1000" value="0" inputmode="numeric">
+        <p class="hint">Leave 0 to use the standard deduction.</p>
+      </div>
+    </details>
+
+    <p class="privacy">No account, no upload. Your numbers stay in this page and, if you press share, in the link itself.</p>
+  </form>
+
+  <div class="results">
+    <div class="panel">
+      <div class="verdict-head">
+        <p class="label">Tax surprise gap on your equity</p>
+        <p class="big pos" id="bigGap">—</p>
+        <p class="verdict-sub" id="verdictSub">—</p>
+      </div>
+      <dl class="stats">
+        <div class="stat"><dt>True tax on equity</dt><dd id="kTrue">—</dd><span class="sub" id="kTrueSub"></span></div>
+        <div class="stat"><dt>Withheld at vest</dt><dd id="kWithheld">—</dd><span class="sub" id="kWithheldSub"></span></div>
+        <div class="stat"><dt>Safe harbor target</dt><dd id="kSafe">—</dd><span class="sub" id="kSafeSub"></span></div>
+        <div class="stat"><dt>Still to pay in</dt><dd id="kStill">—</dd><span class="sub">to reach safe harbor</span></div>
+      </dl>
+      <div class="alerts" id="alerts" role="status" aria-live="polite"></div>
+
+      <div class="chart-box" id="chartBox">
+        <svg id="chart" role="img" aria-label="Cost components of the equity income against what was withheld"></svg>
+      </div>
+      <div class="legend">
+        <span><i style="background:var(--accent)"></i>Federal income tax</span>
+        <span><i style="background:var(--accent2)"></i>State tax</span>
+        <span><i style="background:#94a3b8"></i>FICA</span>
+        <span><i style="background:var(--bad)"></i>Withheld</span>
+      </div>
+
+      <div class="actions">
+        <button class="btn primary" id="pngBtn" type="button">⬇ Save result card (PNG)</button>
+        <button class="btn" id="shareBtn" type="button">🔗 Copy share link</button>
+        <button class="btn" id="copyBtn" type="button">📋 Copy summary</button>
+      </div>
+    </div>
+
+    <div class="sub-panel">
+      <h2 class="panel-title">Where the money goes</h2>
+      <div class="table-wrap">
+        <table aria-label="Tax breakdown on the equity income">
+          <thead><tr><th scope="col">Component</th><th scope="col">Amount</th><th scope="col">Rate on equity</th></tr></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="sub-panel">
+      <h2 class="panel-title">How to close the gap</h2>
+      <div class="table-wrap">
+        <table aria-label="Payment plan">
+          <tbody id="planBody"></tbody>
+        </table>
+      </div>
+      <p class="hint" id="planNote"></p>
+    </div>
+
+    <div class="sub-panel" id="stateCard">
+      <h2 class="panel-title" id="stateTitle">State treatment</h2>
+      <p class="hint" id="stateNote"></p>
+    </div>
+  </div>
+</section>
+
+<section class="section wrap" id="method">
+  <h2>How the numbers are produced</h2>
+  <p>
+    The gap is not an estimate of what you "should" have paid — it is the difference between the tax the law puts
+    on the equity slice and the tax payroll actually sent in. Both halves are built from published figures, and
+    the engine is checked against an independent Python implementation on two thousand random scenarios.
+  </p>
+
+  <h3>1 · The equity slice</h3>
+  <div class="formula">ordinary equity income = RSU + NSO spread + ESPP ordinary piece
+capital gain piece      = 85% of a qualifying ESPP gain, 0% if disqualifying</div>
+  <p>
+    RSU vesting value and the NSO spread are wages in full. A qualifying ESPP gain is split here as roughly 15%
+    ordinary income and 85% long-term gain; a disqualifying sale is treated as ordinary income in full, which is
+    what happens when the shares are sold straight after purchase.
+  </p>
+
+  <h3>2 · The tax on that slice</h3>
+  <div class="formula">federal income tax = ordinary tax(wages + equity − deduction) − ordinary tax(wages − deduction)
+                   + 0/15/20% on the capital-gain piece stacked on top
+FICA            = 6.2% up to the wage base + 1.45% on everything
+additional Medicare = 0.9% of wages above $200,000 / $250,000 / $125,000
+NIIT            = 3.8% of the lesser of the gain or MAGI above the same lines
+state tax       = equity × your marginal state rate</div>
+
+  <h3>3 · What payroll withheld</h3>
+  <div class="formula">federal = 22% × equity up to $1,000,000 + 37% × the excess
+state   = equity × the state supplemental rate (10.23% CA, 11.70% NY, 0% WA/TX/FL)
+FICA and additional Medicare withheld are counted as paid</div>
+
+  <h3>4 · Safe harbor</h3>
+  <div class="formula">target = min(90% × this year's federal tax, 110% × last year's tax)   if last year's AGI > $150,000
+          otherwise min(90% × this year's tax, 100% × last year's tax)
+penalty risk = (federal tax − paid) > $1,000 and still below the target</div>
+  <p>
+    The de minimis test is the one that saves most people who owe a few hundred dollars: under $1,000 of balance
+    due, the penalty does not apply even when the percentages are missed.
+  </p>
+  <p class="src">
+    Sources: IRS Rev. Proc. 2025-32 and Rev. Proc. 2026-35 (brackets, standard deduction, capital-gain bands),
+    SSA cost-of-living notice 91 FR 67380 (wage base), 26 CFR §31.3402(g)-1 and IRS Pub. 15 (supplemental wages),
+    IRC §3101(b)(2) and §1411 (additional Medicare and NIIT), IRC §6654(d)–(e) (safe harbor and de minimis),
+    R&amp;TC §18663 and EDD DE 44 (California), NYS-50-T-NYS (New York), RCW 82.87 (Washington gains).
+  </p>
+</section>
+
+<section class="section wrap" id="example">
+  <h2>A worked example</h2>
+  <p>
+    A married engineer in California, $220,000 of salary, $120,000 of RSUs vesting quarterly and $15,000 of
+    long-term ESPP gain, tax year 2027. Ordinary equity income is $122,250 and the capital-gain piece is $12,750.
+    The true tax on the equity is <strong>$46,266</strong> — 34.3% of it: $28,711 of federal income tax at the
+    margin, $1,913 on the gain, $1,773 of Medicare, $830 of additional Medicare, $485 of net investment income
+    tax and $12,555 of California tax. Payroll keeps $26,895 federally and $12,506 in California, adds the payroll
+    taxes it withheld itself, and lands at <strong>$42,004</strong>. The gap is <strong>$4,262</strong>.
+  </p>
+  <p>
+    The safer question is the safe harbor. The year's federal tax is $62,117; 90% of that is $55,906 and 110% of
+    last year's $52,000 is $57,200, so the target is <strong>$55,906</strong>. With $48,000 already in, the
+    remaining <strong>$7,906</strong> covers the penalty: four quarterly payments of $1,976, or $659 more withheld
+    from each of the twelve remaining paychecks through a W-4 Step 4(c) entry. Without it, the $14,117 balance
+    due exceeds the $1,000 de minimis line and the penalty clock starts.
+  </p>
+</section>
+
+<section class="section wrap faq" id="faq">
+  <h2>Frequently asked questions</h2>
+  <details><summary>Why is only 22% withheld when my RSUs vest?</summary>
+    <p>RSU vesting, non-qualified option spread and ESPP disqualifying-disposition income are supplemental wages. Employers may withhold federal income tax on them at a flat 22% instead of the rate your bracket implies, which is a safe simplification for payroll and a problem for anyone in the 24% bracket or above. The difference is not lost, it is deferred into an April balance due.</p></details>
+  <details><summary>When does the mandatory 37% rate apply?</summary>
+    <p>Above $1,000,000 of supplemental wages in a calendar year the employer must withhold at 37% on the excess, whether or not you filed a W-4 claiming exemption. Below that line the 22% flat rate is optional, and many employers use aggregate withholding instead, which can land anywhere between your bracket and the flat rate.</p></details>
+  <details><summary>What exactly is the safe harbor?</summary>
+    <p>You avoid the IRC 6654 underpayment penalty if withholding plus timely estimated payments reach the smaller of 90% of this year's total tax or 100% of last year's total tax, and 110% of last year's tax when last year's AGI was above $150,000, or $75,000 for a married person filing separately. There is also a de minimis rule: if the balance due after withholding is under $1,000, no penalty applies whatever the percentages say.</p></details>
+  <details><summary>Do I owe the 3.8% net investment income tax on RSU income?</summary>
+    <p>Not on the vesting itself. RSU and option income is wages, not net investment income, so section 1411 does not reach it. The surtax does reach the capital gain when you sell the shares, and the part of a qualifying ESPP disposition that is long-term gain, once MAGI passes $200,000 single, $250,000 joint or $125,000 separate. This page applies it only to the gain portion.</p></details>
+  <details><summary>Who withholds the extra 0.9% Medicare tax?</summary>
+    <p>Your employer must withhold the additional 0.9% once your wages pass $200,000 in the year, regardless of your filing status. Your actual liability threshold is $250,000 for a joint return and $125,000 for married filing separately, so a two-earner couple can be under-withheld even though each employer did its job, and a single high earner can be over-withheld on the same rule.</p></details>
+  <details><summary>Qualifying versus disqualifying ESPP — how is the gain split?</summary>
+    <p>A qualifying disposition, held more than two years from grant and one year from purchase, makes the lesser of the discount or the actual gain ordinary income and the rest long-term capital gain. A disqualifying disposition sold soon after purchase is almost entirely ordinary compensation income. This calculator estimates the qualifying split as 15% ordinary and 85% long-term gain; your Form 3922 carries the exact numbers.</p></details>
+  <details><summary>Should I sell shares to cover the gap?</summary>
+    <p>Many plans sell a slice of the vested shares to cover withholding, which is why your share count is lower than the grant. If your plan withholds at 22% and you are in the 32% bracket, that slice is too small. Selling more shares in the same year adds capital gain or loss of its own, so compare the after-tax cash rather than the share count, and remember that a same-day sale of newly vested shares is usually a small gain or loss.</p></details>
+  <details><summary>Does the calculator include state tax?</summary>
+    <p>Yes, as a flat marginal rate you can edit, with the statutory supplemental rate pre-filled for California at 10.23% on stock options and bonuses, New York at 11.70%, and zero for Washington, Texas and Florida. Real state tax is graduated, and New York City and Yonkers add local tax, so move the marginal rate to your own bracket if you know it.</p></details>
+</section>
+
+<section class="section wrap">
+  <h2>Other free calculators on LoodaTools</h2>
+  <div class="cards-related">
+    <a class="rel" href="https://loodatools.com/roth-irmaa-optimizer/"><b>Roth conversion &amp; IRMAA cliff optimizer</b><span>A vest year is often the right year to convert — or the worst one. Check both edges first.</span></a>
+    <a class="rel" href="https://loodatools.com/tax-harvest/"><b>Tax-loss harvesting calculator</b><span>If the vested shares dropped, the loss can pay for part of this gap.</span></a>
+    <a class="rel" href="https://loodatools.com/invoice-tax-reserve/"><b>Invoice generator + quarterly tax reserve</b><span>The 1040-ES side of the same problem, for 1099 income.</span></a>
+    <a class="rel" href="https://loodatools.com/schedule-1a-w4/"><b>Schedule 1-A deduction stack + W-4 translator</b><span>Turns a target withholding number into the right W-4 Step 4(c) entry.</span></a>
+  </div>
+</section>
+
+<section class="wrap">
+  <!-- kmong-cta:start -->
+  <aside class="kmc" aria-label="Kmong spreadsheet service">
+    <div class="kmc-in">
+      <span class="kmc-tag">Kmong · spreadsheet &amp; automation</span>
+      <p class="kmc-t">Want this as a spreadsheet, or a calculator of your own?</p>
+      <p class="kmc-d">Excel &amp; Google Sheets automation · from ₩15,000 · revisions included</p>
+    </div>
+    <div class="kmc-act">
+      <a class="kmc-btn" href="https://kmong.com/gig/916498" target="_blank" rel="noopener noreferrer">View on Kmong <span aria-hidden="true">→</span></a>
+      <a class="kmc-lnk" href="https://kmong.com/@%EC%83%9D%ED%99%9C%EC%9E%90%EB%8F%99%ED%99%94%EB%85%B8%ED%8A%B8" target="_blank" rel="noopener noreferrer">All services</a>
+    </div>
+  </aside>
+  <style>
+  .kmc{max-width:var(--maxw);margin:30px auto 6px;padding:18px 20px;box-sizing:border-box;display:flex;gap:14px 18px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:16px;text-align:left}
+  .kmc-in{flex:1 1 300px;min-width:0}
+  .kmc-tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.02em;color:var(--accent2);background:var(--surface2);border-radius:999px;padding:3px 9px;margin-bottom:8px}
+  .kmc-t{margin:0 0 5px;font-size:15px;font-weight:700;line-height:1.45;color:var(--ink)}
+  .kmc-d{margin:0;font-size:12.8px;line-height:1.6;color:var(--muted)}
+  .kmc-act{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}
+  .kmc-btn{display:inline-block;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-size:13.5px;font-weight:700;padding:11px 16px;border-radius:10px;white-space:nowrap}
+  .kmc-lnk{font-size:12.5px;color:var(--muted)}
+  </style>
+  <!-- kmong-cta:end -->
+</section>
+
+<footer class="wrap">
+  <p>
+    <strong>Disclaimer.</strong> Educational estimate, not tax, legal or investment advice. It models the federal
+    ordinary brackets, the standard or itemised deduction you enter, the 0/15/20% capital-gain bands, employee
+    FICA and additional Medicare, the 3.8% net investment income tax, a flat state rate and the IRC 6654 safe
+    harbor. It does not model the alternative minimum tax, the aggregate withholding method your payroll may use
+    instead of the flat rate, state estimated-payment rules, local taxes, the sale of shares in a later year, or
+    your plan's own sell-to-cover mechanics. Your Form W-2, Form 3921, Form 3922 and your payroll department are
+    the authority on what was actually withheld.
+  </p>
+  <p>© LoodaTools · <a href="https://loodatools.com/">all calculators</a> · <a href="https://loodatools.com/privacy.html">privacy</a></p>
+</footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<canvas id="exportCanvas" width="1080" height="1350" aria-hidden="true"></canvas>
+
+<script src="engine.js?v=20261216b"></script>
+<script src="app.js?v=20261216b"></script>
+</body>
+</html>
