@@ -136,6 +136,28 @@ def main():
             check("official links present",
                   page.eval_on_selector_all("#compare a[href^='https://']", "e => e.length") >= 5)
 
+            # --- v2 surface: safe-harbor threshold, state gap, comparison table
+            check("v2 badge present", "v2" in page.inner_text(".badges"), page.inner_text(".badges")[:90])
+            check("update log present", page.locator(".updatelog").count() == 1)
+            check("dateModified is 2026-12-17",
+                  "2026-12-17" in (page.evaluate("document.querySelector('script[type=\"application/ld+json\"]').textContent") or ""))
+            sh = r["safeHarbor"]
+            check("verdict states the prior-year AGI line", money(sh["priorThreshold"]) in page.inner_text("#safeVerdict"),
+                  page.inner_text("#safeVerdict")[:260])
+            state_gap = r["parts"]["state"] - r["withholding"]["state"]
+            tbl = page.inner_text("#tbody")
+            check("state gap row shown", "State gap" in tbl, tbl[-260:])
+            check("state gap value matches the engine", money(state_gap) in tbl, tbl[-260:])
+            check("payroll taxes flagged as fully withheld", "Payroll taxes withheld in full" in tbl, tbl[-260:])
+            check("RSU vs NSO vs ESPP table present", page.locator("#kinds table tbody tr").count() == 7,
+                  page.locator("#kinds table tbody tr").count())
+            check("comparison table separates FICA treatment", "FICA" in page.inner_text("#kinds"))
+            check("hint states the $1M line is cumulative per employer",
+                  "cumulative" in page.inner_text("#inputs").lower(), page.inner_text("#inputs")[:200])
+            check("MFS $75,000 threshold documented",
+                  "75,000" in page.evaluate("document.querySelector('#faq').textContent"),
+                  page.evaluate("document.querySelector('#faq').textContent")[:200])
+
             with page.expect_download(timeout=15000) as dl:
                 page.click("#pngBtn")
             dl.value.save_as(os.path.join(SHOTS, "card.png"))

@@ -84,6 +84,31 @@
   ok("overpaid leaves nothing to pay", over.safeHarbor.stillToPay, 0);
   ok("no penalty risk when overpaid", over.safeHarbor.penaltyRisk, false);
 
+  /* ------------------------------------------------ the 110% threshold itself */
+  ok("prior-year AGI line is $150,000 for MFJ", run({}).safeHarbor.priorThreshold, 150000);
+  ok("prior-year AGI line is $150,000 for single", run({ status: "single" }).safeHarbor.priorThreshold, 150000);
+  ok("prior-year AGI line is $75,000 for MFS", run({ status: "mfs" }).safeHarbor.priorThreshold, 75000);
+  ok("exactly $150,000 stays at 100%", run({ priorAGI: 150000 }).safeHarbor.priorPct, 1.00);
+  ok("one dollar over becomes 110%", run({ priorAGI: 150001 }).safeHarbor.priorPct, 1.10);
+  ok("MFS at $75,000 stays at 100%", run({ status: "mfs", priorAGI: 75000 }).safeHarbor.priorPct, 1.00);
+  ok("MFS one dollar over becomes 110%", run({ status: "mfs", priorAGI: 75001 }).safeHarbor.priorPct, 1.10);
+  ok("prior-year AGI is echoed for the verdict text", run({}).safeHarbor.priorAGI, 350000);
+
+  /* ------------------------------------------------- state vs federal split */
+  var ca = run({});
+  ok("state tax covers the gain the withholding never touches", ca.parts.state > ca.withholding.state, true);
+  ok("state tax on the whole equity slice", ca.parts.state, 135000 * 0.093, 0.02);
+  ok("state withheld only on the ordinary slice at 10.23%", ca.withholding.state, 122250 * 0.1023, 0.02);
+  var wa = run({ state: "WA", stateWh: 0, stateRate: 0 });
+  ok("Washington has no state wage tax", wa.parts.state, 0);
+  ok("no state gap in Washington", wa.parts.state - wa.withholding.state, 0);
+
+  /* ------------------------------------------------------ supplemental cap edge */
+  var big = run({ rsu: 1500000, espp: 0, salary: 220000 });
+  ok("37% applies only above $1,000,000 of supplemental wages",
+     big.withholding.fed, 0.22 * 1000000 + 0.37 * 500000, 1);
+  ok("the cap is a constant the page can cite", E.SUPP_CAP, 1000000);
+
   var pass = 0, fails = [];
   tests.forEach(function (t) { if (t.pass) pass++; else fails.push(t); });
   (typeof window !== "undefined" ? window : globalThis).__loodaRSUTests = {

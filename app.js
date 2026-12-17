@@ -105,6 +105,17 @@
       return "<tr><td>" + p[0] + '</td><td class="num">' + money(p[1]) + '</td><td class="num">' +
         (r.equity.total > 0 ? pct(p[1] / r.equity.total) : "—") + "</td></tr>";
     }).join("");
+    /* FICA and the 0.9% surtax are withheld in full by payroll, so they never
+       appear in the April balance due. The state figure can go either way. */
+    if (r.equity.ordinary > 0) {
+      var stateGap = r.parts.state - r.withholding.state;
+      rows += '<tr class="sub"><td>State gap — ' + r.state.name + ' tax ' + money(r.parts.state) +
+        ' vs payroll ' + money(r.withholding.state) + '</td><td class="num">' + money(stateGap) +
+        '</td><td class="num">' + (r.equity.total > 0 ? pct(stateGap / r.equity.total) : "—") + "</td></tr>";
+      rows += '<tr class="sub"><td>Payroll taxes withheld in full (Social Security + Medicare + 0.9%)</td><td class="num">' +
+        money(r.parts.fica + r.parts.addlMed) + '</td><td class="num">' +
+        (r.equity.total > 0 ? pct((r.parts.fica + r.parts.addlMed) / r.equity.total) : "—") + "</td></tr>";
+    }
     rows += '<tr class="total"><td>True tax on the equity</td><td class="num">' + money(r.trueTax) +
       '</td><td class="num">' + (r.equity.total > 0 ? pct(r.effectiveRate) : "—") + "</td></tr>";
     rows += '<tr><td>Withheld by payroll</td><td class="num">−' + money(r.withholding.total) +
@@ -128,7 +139,10 @@
 
     $("safeVerdict").textContent = "The target is " + money(sh.target) + " — the smaller of 90% of this year's " +
       "federal tax (" + money(sh.ninetyPercent) + ") and " + Math.round(sh.priorPct * 100) + "% of last year's (" +
-      money(sh.priorYear) + "), so the " + sh.governing.label + " rule governs. With " + money(sh.paid) + " in, " +
+      money(sh.priorYear) + "), so the " + sh.governing.label + " rule governs. Prior-year AGI is " + money(sh.priorAGI) +
+      " against the " + money(sh.priorThreshold) + " line that switches the prior-year test to 110%" +
+      (inp.status === "mfs" ? " ($75,000 for married filing separately)." : ".") +
+      " With " + money(sh.paid) + " in, " +
       (sh.stillToPay > 0.5 ? money(sh.stillToPay) + " is still missing." : "the target is already met.");
 
     $("qBody").innerHTML = sh.quarters.map(function (q) {

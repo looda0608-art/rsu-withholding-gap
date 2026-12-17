@@ -212,7 +212,8 @@
 
     /* safe harbour on the whole year's federal income tax */
     var totalFederalTax = fedOrdTaxFull + cgTax + niit + addlMed;
-    var priorPct = priorAGI > (status === "mfs" ? 75000 : 150000) ? 1.10 : 1.00;
+    var priorThreshold = (status === "mfs" ? 75000 : 150000);
+    var priorPct = priorAGI > priorThreshold ? 1.10 : 1.00;
     var safeHarbor = Math.min(0.90 * totalFederalTax, priorPct * priorTax);
     var stillToPay = Math.max(0, safeHarbor - paid);
     var balanceDue = totalFederalTax - paid;
@@ -284,6 +285,7 @@
       cgRate: capitalGainsRate(year, status, ordTaxableTotal),
       safeHarbor: {
         totalFederalTax: totalFederalTax, target: safeHarbor, priorPct: priorPct,
+        priorThreshold: priorThreshold, priorAGI: priorAGI,
         ninetyPercent: 0.90 * totalFederalTax, priorYear: priorPct * priorTax,
         paid: paid, stillToPay: stillToPay, balanceDue: balanceDue,
         penaltyRisk: balanceDue > DE_MINIMIS && stillToPay > 0,

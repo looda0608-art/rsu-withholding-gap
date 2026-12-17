@@ -23,7 +23,7 @@
 <meta name="twitter:description" content="RSU, NSO and ESPP income after the flat 22%: the real rate, the gap, and the safe-harbor number.">
 <meta name="twitter:image" content="https://loodatools.com/rsu-withholding-gap/og.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232563eb'/%3E%3Cpath d='M9 22V10m0 6h14m0-6v12' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=20261217a">
+<link rel="stylesheet" href="style.css?v=20261217d">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -39,7 +39,7 @@
       "description": "Compares the true federal, payroll and state tax on RSU vesting, NSO exercise and ESPP sale income for tax year 2026 or 2027 with the flat 22% supplemental withholding employers use, and computes the IRC 6654 safe-harbor target, the Form 2210 penalty risk and the quarterly estimated payment or W-4 extra withholding that closes the gap.",
       "isAccessibleForFree": true,
       "datePublished": "2026-12-16",
-      "dateModified": "2026-12-16",
+      "dateModified": "2026-12-17",
       "offers": {
         "@type": "Offer",
         "price": "0",
@@ -162,7 +162,23 @@
           "name": "When is the safe harbor 110% instead of 100%?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "When last year's AGI was above $150,000, or $75,000 for a married person filing separately, the prior-year safe harbor becomes 110% of last year's tax. The target is the smaller of that figure and 90% of this year's tax, so a year with a large vest can still use the prior-year line. This page shows both lines and names which one governs."
+            "text": "When last year's AGI was above $150,000, or $75,000 for a married person filing separately, the prior-year safe harbor becomes 110% of last year's tax. The target is the smaller of that figure and 90% of this year's tax, so a year with a large vest can still use the prior-year line. This page shows both lines, names which one governs, and states the threshold your prior-year AGI is being compared with."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the $1,000,000 line per vest or per year?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Per calendar year, per employer. The mandatory 37% applies to the amount by which cumulative supplemental wages from one employer (including all businesses under common control and payments made by an agent) exceed $1,000,000 in the year, so earlier vests and bonuses count toward the line and only the excess is at 37%. Enter the year's total equity income from that employer, not a single vest. Two separate employers each get their own $1,000,000 line."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is FICA never part of the April gap?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because payroll withholds it in full at the moment of vest or exercise — 6.2% of Social Security wages up to the annual wage base, 1.45% of Medicare wages and the 0.9% additional Medicare once the $200,000 / $250,000 / $125,000 line is crossed. There is no elective rate to under-withhold, so Social Security and Medicare cannot create a balance due. Only income tax (federal and state) and the 3.8% surtax on the gain can."
           }
         },
         {
@@ -223,6 +239,7 @@
     tax — and hands you the safe-harbor number that stops the penalty.
   </p>
   <div class="badges">
+    <span class="badge">2026-12-17 · v2</span>
     <span class="badge">No login</span>
     <span class="badge">Runs in your browser</span>
     <span class="badge">IRC §6654 safe harbor</span>
@@ -263,6 +280,7 @@
       <div class="field">
         <label for="rsu">RSU vesting value ($/yr)</label>
         <input id="rsu" type="number" min="0" step="1000" value="120000" inputmode="numeric">
+        <p class="hint">The year's total from this employer, all vests added together — the 37% rule and the $1,000,000 line work on the cumulative figure.</p>
         <p class="hint" id="rsuHint"></p>
       </div>
       <div class="field">
@@ -310,7 +328,7 @@
       <div class="field">
         <label for="whRate">Federal withholding on equity (%)</label>
         <input id="whRate" type="number" min="0" max="50" step="0.5" value="22" inputmode="decimal">
-        <p class="hint">22% flat, 37% mandatory above $1M.</p>
+        <p class="hint">22% flat. Once cumulative supplemental wages from one employer pass $1,000,000 in the calendar year, 37% is mandatory on the excess — one employer (including businesses under common control), not one vest.</p>
       </div>
     </div>
 
@@ -364,7 +382,7 @@
         <div class="field">
           <label for="priorAGI">Prior-year AGI ($)</label>
           <input id="priorAGI" type="number" min="0" step="1000" value="350000" inputmode="numeric">
-          <p class="hint">Above $150,000 moves the safe harbor to 110%.</p>
+          <p class="hint">Above $150,000 — or $75,000 for married filing separately — the prior-year safe harbor becomes 110% of last year's tax instead of 100%.</p>
         </div>
       </div>
       <div class="field">
@@ -511,6 +529,26 @@ penalty risk = (federal tax − paid) > $1,000 and still below the target</div>
   </p>
 </section>
 
+<section class="section wrap" id="kinds">
+  <h2>RSU, NSO and ESPP are taxed at different moments</h2>
+  <p>The 22% line is the same for all three, but what becomes income — and when — is not. That decides which slice is wages (and carries FICA), which slice is capital gain, and therefore how big the withholding gap can be.</p>
+  <div class="table-wrap">
+    <table class="cmp-table" aria-label="RSU versus NSO versus ESPP treatment">
+      <thead><tr><th scope="col">Item</th><th scope="col">RSU</th><th scope="col">NSO</th><th scope="col">ESPP — qualifying</th><th scope="col">ESPP — disqualifying</th></tr></thead>
+      <tbody>
+        <tr><td>When income arises</td><td>At vest (shares delivered)</td><td>At exercise</td><td>At sale, after 2 years from grant and 1 year from purchase</td><td>At sale, inside those holding periods</td></tr>
+        <tr><td>Ordinary income</td><td>FMV at vest</td><td>FMV at exercise − strike</td><td>The smaller of the discount at grant/purchase or the actual gain</td><td>The whole gain</td></tr>
+        <tr><td>FICA (6.2% + 1.45% + 0.9%)</td><td>Yes, on the vest value</td><td>Yes, on the spread</td><td>Only on the ordinary piece</td><td>Yes, on the whole gain</td></tr>
+        <tr><td>Federal withholding</td><td>22% flat, or aggregate</td><td>22% flat, or aggregate</td><td>Generally none on the gain</td><td>Withheld on the ordinary piece</td></tr>
+        <tr><td>Capital gain</td><td>FMV at vest → sale</td><td>FMV at exercise → sale</td><td>Sale − (purchase price + ordinary income)</td><td>None left</td></tr>
+        <tr><td>NIIT 3.8%</td><td>On the later gain only</td><td>On the later gain only</td><td>On the long-term piece</td><td>Not on wage income</td></tr>
+        <tr><td>Reporting</td><td>W-2 box 1</td><td>W-2 box 1</td><td>W-2 + Form 3922</td><td>W-2 + Form 3922</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="hint">Incentive stock options are outside this page: their exercise spread is not wages at all, but it is an AMT adjustment — see the <a href="https://loodatools.com/ca-co-amt-calc/">ISO AMT calculator</a>. A disqualifying ISO sale inside the exercise year removes the AMT and turns the spread into wages, which is exactly the slice this page prices.</p>
+</section>
+
 <section class="section wrap" id="example">
   <h2>A worked example</h2>
   <p>
@@ -593,7 +631,11 @@ penalty risk = (federal tax − paid) > $1,000 and still below the target</div>
   <details><summary>What if I already missed a quarterly deadline?</summary>
     <p>Each installment wants 25% of the required annual payment by its own date — April 15, June 15, September 15 and January 15. If the deadlines that have passed are short, the catch-up is the gap divided by the paychecks left, which is a larger per-paycheck figure than the year-end plan. The annualised income installment method on Form 2210 Schedule AI can also reduce a quarter in which the equity income had not yet arrived.</p></details>
   <details><summary>When is the safe harbor 110% instead of 100%?</summary>
-    <p>When last year's AGI was above $150,000, or $75,000 for a married person filing separately, the prior-year safe harbor becomes 110% of last year's tax. The target is the smaller of that figure and 90% of this year's tax, so a year with a large vest can still use the prior-year line. This page shows both lines and names which one governs.</p></details>
+    <p>When last year's AGI was above $150,000, or $75,000 for a married person filing separately, the prior-year safe harbor becomes 110% of last year's tax. The target is the smaller of that figure and 90% of this year's tax, so a year with a large vest can still use the prior-year line. This page shows both lines, names which one governs, and states the threshold your prior-year AGI is being compared with.</p></details>
+  <details><summary>Is the $1,000,000 line per vest or per year?</summary>
+    <p>Per calendar year, per employer. The mandatory 37% applies to the amount by which <em>cumulative</em> supplemental wages from one employer (including all businesses under common control and payments made by an agent) exceed $1,000,000 in the year, so earlier vests and bonuses count toward the line and only the excess is at 37%. Enter the year's total equity income from that employer, not a single vest. Two separate employers each get their own $1,000,000 line, and a second employer's payroll cannot see the first employer's supplemental wages.</p></details>
+  <details><summary>Why is FICA never part of the April gap?</summary>
+    <p>Because payroll withholds it in full at the moment of vest or exercise — 6.2% of Social Security wages up to the annual wage base, 1.45% of Medicare wages and the 0.9% additional Medicare once the $200,000 / $250,000 / $125,000 line is crossed. There is no elective rate to under-withhold, so Social Security and Medicare cannot create a balance due. Only income tax (federal and state) and the 3.8% surtax on the gain can. The breakdown table separates the two so the gap is not misread as a payroll-tax problem.</p></details>
   <details><summary>How do I avoid the Form 2210 penalty?</summary>
     <p>Meet the IRC 6654 safe harbor: withholding plus timely estimated payments of at least 90% of this year's total tax or 100% of last year's total tax (110% when last year's AGI was above $150,000, or $75,000 for a married person filing separately). There is also a de minimis rule — if the balance due after withholding is under $1,000, no penalty applies. The calculator shows the safe-harbor target and the gap your employer's 22% withholding leaves.</p>
   </details>
@@ -703,12 +745,20 @@ penalty risk = (federal tax − paid) > $1,000 and still below the target</div>
   </p>
   <p>© LoodaTools · <a href="https://loodatools.com/">all calculators</a> · <a href="https://loodatools.com/privacy.html">privacy</a></p>
 </footer>
+
+<details class="updatelog">
+  <summary>Update log — v2, 2026-12-17</summary>
+  <ul>
+    <li><strong>v2 · 2026-12-17</strong> — State gap and payroll-tax rows added so the part of the gap that is state tax (10.23% withheld vs the marginal rate owed) is separated from the part FICA already covers. The 37% mandatory rate is labelled as cumulative supplemental wages from one employer (including common-control employers), and the prior-year AGI line now states the $150,000 / $75,000 MFS threshold that switches the safe harbor to 110%. New RSU vs NSO vs ESPP table showing which slice is wages, which is capital gain, and where FICA and the 3.8% surtax land.</li>
+    <li><strong>v1 · 2026-12-16</strong> — First release: 22% flat versus the real tax, W-4 Step 4(c) per remaining paycheck, quarterly safe-harbor check, Form 2210 Schedule AI note.</li>
+  </ul>
+</details>
 </main>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <canvas id="exportCanvas" width="1080" height="1350" aria-hidden="true"></canvas>
 
-<script src="engine.js?v=20261217a"></script>
-<script src="app.js?v=20261217a"></script>
+<script src="engine.js?v=20261217d"></script>
+<script src="app.js?v=20261217d"></script>
 </body>
 </html>
