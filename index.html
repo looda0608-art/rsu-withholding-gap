@@ -172,11 +172,6 @@
             "@type": "Answer",
             "text": "Meet the IRC 6654 safe harbor: withholding plus timely estimated payments of at least 90% of this year's total tax or 100% of last year's total tax (110% when last year's AGI was above $150,000, or $75,000 for a married person filing separately). There is also a de minimis rule — if the balance due after withholding is under $1,000, no penalty applies. The calculator shows the safe-harbor target and the gap your employer's 22% withholding leaves."
           }
-        },
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Meet the IRC 6654 safe harbor: withholding plus timely estimated payments of at least 90% of this year's total tax or 100% of last year's total tax (110% when last year's AGI was above $150,000, or $75,000 for a married person filing separately). There is also a de minimis rule — if the balance due after withholding is under $1,000, no penalty applies. The calculator shows the safe-harbor target and the gap your employer's 22% withholding leaves."
-          }
         }
       ]
     }
@@ -216,10 +211,9 @@
   <p class="eyebrow">Equity compensation · United States · tax years 2026 and 2027</p>
   <h1>Payroll kept <em>22%</em>. Your bracket says otherwise.</h1>
   <p class="lede">
-    <strong>Short answer:</strong> the gap is closed from the pay stub, not by selling more shares. If 22% withholding
-    on your equity leaves you short of the safe harbor, divide the shortfall by the paychecks you have left and enter
-    that amount on Form W-4 Step 4(c) — $659 a paycheck in the worked example below — and check each quarterly
-    installment against its own April, June, September and January deadline.
+    <strong>Short answer:</strong> close the gap through extra paycheck withholding on Form W-4 Step 4(c), not by
+    selling more shares. If 22% supplemental withholding leaves you short of safe harbor, divide the shortfall by
+    remaining paychecks ($659 a paycheck in the worked example below) and check each quarterly installment deadline.
   </p>
   <p class="lede">
     RSU vesting, option exercise and ESPP income arrive as supplemental wages, and most employers withhold a flat
@@ -534,6 +528,14 @@ penalty risk = (federal tax − paid) > $1,000 and still below the target</div>
     from each of the twelve remaining paychecks through a W-4 Step 4(c) entry. Without it, the $14,117 balance
     due exceeds the $1,000 de minimis line and the penalty clock starts.
   </p>
+  <p>
+    A vest year also lifts MAGI across the IRMAA thresholds that set Medicare premiums two years later, so the same
+    year is either the cheapest or the most expensive one for a Roth conversion. Our
+    <a href="https://loodatools.com/roth-irmaa-optimizer/">Roth conversion &amp; IRMAA cliff optimizer</a> prices
+    both edges of that decision, and if the equity is incentive stock options rather than RSUs, the exercise itself
+    can trigger AMT before a single share is sold — that side is in the
+    <a href="https://loodatools.com/ca-co-amt-calc/">CA &amp; CO ISO AMT calculator</a>.
+  </p>
 </section>
 
 <section class="section wrap" id="compare">
@@ -601,6 +603,7 @@ penalty risk = (federal tax − paid) > $1,000 and still below the target</div>
   <h2>Other free calculators on LoodaTools</h2>
   <div class="cards-related">
     <a class="rel" href="https://loodatools.com/roth-irmaa-optimizer/"><b>Roth conversion &amp; IRMAA cliff optimizer</b><span>A vest year is often the right year to convert — or the worst one. Check both edges first.</span></a>
+    <a class="rel" href="https://loodatools.com/ca-co-amt-calc/"><b>CA &amp; CO ISO AMT calculator</b><span>If the grant is incentive stock options, the exercise spread can trigger AMT with no sale at all.</span></a>
     <a class="rel" href="https://loodatools.com/tax-harvest/"><b>Tax-loss harvesting calculator</b><span>If the vested shares dropped, the loss can pay for part of this gap.</span></a>
     <a class="rel" href="https://loodatools.com/invoice-tax-reserve/"><b>Invoice generator + quarterly tax reserve</b><span>The 1040-ES side of the same problem, for 1099 income.</span></a>
     <a class="rel" href="https://loodatools.com/schedule-1a-w4/"><b>Schedule 1-A deduction stack + W-4 translator</b><span>Turns a target withholding number into the right W-4 Step 4(c) entry.</span></a>
