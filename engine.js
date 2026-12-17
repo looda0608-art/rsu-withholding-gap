@@ -168,6 +168,7 @@
     var paid = Math.max(0, num(inp.paid));
     var paychecks = clamp(num(inp.paychecks, 12), 1, 52);
     var itemized = Math.max(0, num(inp.itemized));
+    var installmentsDue = clamp(num(inp.installmentsDue, 3), 0, 4);
 
     var equityOrd = rsu + nso + split.ordinary;
     var equityGain = split.capital;
@@ -216,14 +217,46 @@
     var stillToPay = Math.max(0, safeHarbor - paid);
     var balanceDue = totalFederalTax - paid;
 
+    /* ---- quarterly safe harbor verdict ----------------------------------
+     * Form 2210 Part III splits the required annual payment into four equal
+     * installments due April 15, June 15, September 15 and January 15. Withholding
+     * is treated as paid evenly through the year, so the amount already in covers
+     * every installment up to the one that has fallen due. */
+    var quarterReq = safeHarbor * 0.25;
+    var quarters = QUARTERS.map(function (q, i) {
+      var cum = quarterReq * (i + 1);
+      var passed = (i + 1) <= installmentsDue;
+      var gap = passed ? Math.max(0, cum - paid) : 0;
+      return {
+        n: i + 1, label: q.label, due: q.due, cumulative: cum, required: quarterReq,
+        paid: passed ? paid : null, shortfall: gap,
+        status: !passed ? "upcoming" : (gap > 0.5 ? "short" : "met")
+      };
+    });
+    var dueIndex = Math.max(0, Math.min(installmentsDue, 4) - 1);
+    var requiredNow = installmentsDue > 0 ? quarterReq * installmentsDue : 0;
+    var gapNow = Math.max(0, requiredNow - paid);
     var effective = equityTotal > 0 ? trueTax / equityTotal : 0;
     var withheldRate = equityTotal > 0 ? withheld / equityTotal : 0;
+
+    function governing() {
+      if (0.90 * totalFederalTax <= priorPct * priorTax) {
+        return { rule: "ninety", label: "90% of this year's federal tax", amount: 0.90 * totalFederalTax };
+      }
+      return {
+        rule: priorPct > 1 ? "prior110" : "prior100",
+        label: (priorPct > 1 ? "110%" : "100%") + " of last year's federal tax",
+        amount: priorPct * priorTax
+      };
+    }
+    var gov = governing();
 
     return {
       input: {
         year: year, status: status, salary: salary, rsu: rsu, nso: nso, espp: espp, esppType: esppType,
         state: stateKey, stateRate: stateRate, stateWh: stateWh, whRate: whRate, vestFreq: vestFreq,
-        priorTax: priorTax, priorAGI: priorAGI, paid: paid, paychecks: paychecks, itemized: itemized
+        priorTax: priorTax, priorAGI: priorAGI, paid: paid, paychecks: paychecks, itemized: itemized,
+        installmentsDue: installmentsDue
       },
       state: st,
       equity: {
@@ -254,7 +287,10 @@
         ninetyPercent: 0.90 * totalFederalTax, priorYear: priorPct * priorTax,
         paid: paid, stillToPay: stillToPay, balanceDue: balanceDue,
         penaltyRisk: balanceDue > DE_MINIMIS && stillToPay > 0,
-        deMinimis: DE_MINIMIS
+        deMinimis: DE_MINIMIS,
+        governing: gov, quarters: quarters,
+        installmentsDue: installmentsDue, requiredNow: requiredNow, gapNow: gapNow,
+        gapPerPaycheck: paychecks > 0 ? gapNow / paychecks : 0
       },
       plan: {
         perQuarter: stillToPay / 4,
@@ -262,7 +298,9 @@
         perVest: Math.max(0, gap) / vestFreq,
         quarters: QUARTERS,
         paychecks: paychecks,
-        vestFreq: vestFreq
+        vestFreq: vestFreq,
+        step4c: stillToPay / paychecks,
+        step4cCatchUp: paychecks > 0 ? gapNow / paychecks : 0
       },
       notes: buildNotes({
         status: status, year: year, equity: equityTotal, gap: gap, fedWH: fedWH,

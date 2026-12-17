@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RSU Withholding Gap 2026: 22% vs Your Real Tax Rate</title>
-<meta name="description" content="RSU withholding 22% not enough — how much will I owe in 2026? See what your RSU, NSO and ESPP income really costs after the flat 22% withholding, the real tax rate on the vest, and the exact IRS safe-harbor payment that avoids the Form 2210 penalty.">
+<meta name="description" content="RSU withholding 22% not enough? See what your RSU, NSO and ESPP income really costs, the safe harbor that avoids the Form 2210 penalty, the W-4 Step 4(c) amount per remaining paycheck and each quarterly deadline's shortfall.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://loodatools.com/rsu-withholding-gap/">
 <meta name="theme-color" content="#f5f7fb">
@@ -23,7 +23,7 @@
 <meta name="twitter:description" content="RSU, NSO and ESPP income after the flat 22%: the real rate, the gap, and the safe-harbor number.">
 <meta name="twitter:image" content="https://loodatools.com/rsu-withholding-gap/og.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232563eb'/%3E%3Cpath d='M9 22V10m0 6h14m0-6v12' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=20261216b">
+<link rel="stylesheet" href="style.css?v=20261217a">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -52,7 +52,9 @@
         "Additional Medicare 0.9% and 3.8% net investment income tax",
         "California 10.23% and New York 11.70% supplemental rates, plus no-tax states",
         "IRC 6654 safe harbor: 90% current, 100% prior, 110% above $150,000 AGI",
-        "Quarterly 1040-ES amount and W-4 Step 4(c) per-paycheck amount"
+        "Quarterly 1040-ES amount and W-4 Step 4(c) per-paycheck amount",
+        "W-4 Step 4(c) increase per remaining paycheck, with the catch-up for an installment already due",
+        "Quarterly safe harbor check: the cumulative amount wanted by April 15, June 15, September 15 and January 15"
       ]
     },
     {
@@ -141,7 +143,36 @@
         },
         {
           "@type": "Question",
+          "name": "How do I turn the gap into a W-4 Step 4(c) amount?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Divide the shortfall by the paychecks you have left. In the worked example the safe-harbor target is $55,906 with $48,000 already paid, so $7,906 remains across twelve paychecks: $659 on Form W-4 Step 4(c). Withholding is treated as paid evenly through the year, which is why an entry made in December still repairs the earlier quarters, and why it works as well as an estimated payment."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if I already missed a quarterly deadline?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Each installment wants 25% of the required annual payment by its own date — April 15, June 15, September 15 and January 15. If the deadlines that have passed are short, the catch-up is the gap divided by the paychecks left, which is a larger per-paycheck figure than the year-end plan. The annualised income installment method on Form 2210 Schedule AI can also reduce a quarter in which the equity income had not yet arrived."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When is the safe harbor 110% instead of 100%?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "When last year's AGI was above $150,000, or $75,000 for a married person filing separately, the prior-year safe harbor becomes 110% of last year's tax. The target is the smaller of that figure and 90% of this year's tax, so a year with a large vest can still use the prior-year line. This page shows both lines and names which one governs."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "How do I avoid the Form 2210 penalty?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Meet the IRC 6654 safe harbor: withholding plus timely estimated payments of at least 90% of this year's total tax or 100% of last year's total tax (110% when last year's AGI was above $150,000, or $75,000 for a married person filing separately). There is also a de minimis rule — if the balance due after withholding is under $1,000, no penalty applies. The calculator shows the safe-harbor target and the gap your employer's 22% withholding leaves."
+          }
+        },
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Meet the IRC 6654 safe harbor: withholding plus timely estimated payments of at least 90% of this year's total tax or 100% of last year's total tax (110% when last year's AGI was above $150,000, or $75,000 for a married person filing separately). There is also a de minimis rule — if the balance due after withholding is under $1,000, no penalty applies. The calculator shows the safe-harbor target and the gap your employer's 22% withholding leaves."
@@ -184,6 +215,12 @@
 <section class="hero wrap">
   <p class="eyebrow">Equity compensation · United States · tax years 2026 and 2027</p>
   <h1>Payroll kept <em>22%</em>. Your bracket says otherwise.</h1>
+  <p class="lede">
+    <strong>Short answer:</strong> the gap is closed from the pay stub, not by selling more shares. If 22% withholding
+    on your equity leaves you short of the safe harbor, divide the shortfall by the paychecks you have left and enter
+    that amount on Form W-4 Step 4(c) — $659 a paycheck in the worked example below — and check each quarterly
+    installment against its own April, June, September and January deadline.
+  </p>
   <p class="lede">
     RSU vesting, option exercise and ESPP income arrive as supplemental wages, and most employers withhold a flat
     22% of federal income tax on them. If you are in the 24%, 32% or 35% bracket, that leaves a gap that turns up
@@ -283,8 +320,35 @@
       </div>
     </div>
 
+    <div class="pay-block">
+      <h3 class="pay-title">Payments already made</h3>
+      <div class="row2">
+        <div class="field">
+          <label for="paid">Withholding + estimates paid ($)</label>
+          <input id="paid" type="number" min="0" step="500" value="48000" inputmode="numeric">
+          <p class="hint">Everything withheld so far, salary included.</p>
+        </div>
+        <div class="field">
+          <label for="paychecks">Paychecks left this year</label>
+          <input id="paychecks" type="number" min="1" max="52" step="1" value="12" inputmode="numeric">
+          <p class="hint">Used for the W-4 Step 4(c) figure.</p>
+        </div>
+      </div>
+      <div class="field">
+        <label for="installmentsDue">Estimated-payment deadlines already passed</label>
+        <select id="installmentsDue">
+          <option value="0">None yet this year</option>
+          <option value="1">Q1 — April 15</option>
+          <option value="2">Q2 — June 15</option>
+          <option value="3" selected>Q3 — September 15</option>
+          <option value="4">Q4 — January 15</option>
+        </select>
+        <p class="hint">Each deadline wants a quarter of the safe harbor by its date; withholding counts as paid evenly through the year.</p>
+      </div>
+    </div>
+
     <details class="fold" id="more">
-      <summary>State rates, prior-year tax and payments already made</summary>
+      <summary>State rates, prior-year tax and deduction</summary>
       <div class="row2">
         <div class="field">
           <label for="stateWh">State withholding on equity (%)</label>
@@ -307,17 +371,6 @@
           <label for="priorAGI">Prior-year AGI ($)</label>
           <input id="priorAGI" type="number" min="0" step="1000" value="350000" inputmode="numeric">
           <p class="hint">Above $150,000 moves the safe harbor to 110%.</p>
-        </div>
-      </div>
-      <div class="row2">
-        <div class="field">
-          <label for="paid">Withholding + estimates paid ($)</label>
-          <input id="paid" type="number" min="0" step="500" value="48000" inputmode="numeric">
-          <p class="hint">Everything withheld so far, salary included.</p>
-        </div>
-        <div class="field">
-          <label for="paychecks">Paychecks left this year</label>
-          <input id="paychecks" type="number" min="1" max="52" step="1" value="12" inputmode="numeric">
         </div>
       </div>
       <div class="field">
@@ -370,6 +423,35 @@
           <tbody id="tbody"></tbody>
         </table>
       </div>
+    </div>
+
+    <div class="sub-panel" id="step4cCard">
+      <h2 class="panel-title">W-4 Step 4(c) — extra withholding per remaining paycheck</h2>
+      <div class="s4c">
+        <div>
+          <p class="s4c-label">To reach the safe harbor by December 31</p>
+          <p class="s4c-big" id="s4cBig">—</p>
+          <p class="hint" id="s4cSub"></p>
+        </div>
+        <div>
+          <p class="s4c-label">To catch up an installment already due</p>
+          <p class="s4c-big" id="s4cCatch">—</p>
+          <p class="hint" id="s4cCatchSub"></p>
+        </div>
+      </div>
+      <p class="hint" id="s4cNote"></p>
+    </div>
+
+    <div class="sub-panel" id="safeCard">
+      <h2 class="panel-title">Safe harbor verdict — which rule governs</h2>
+      <p class="hint" id="safeVerdict"></p>
+      <div class="table-wrap">
+        <table aria-label="Quarterly safe harbor check">
+          <thead><tr><th scope="col">Installment</th><th scope="col">Due</th><th scope="col">Required by then</th><th scope="col">Paid now</th><th scope="col">Short today</th><th scope="col">Status</th></tr></thead>
+          <tbody id="qBody"></tbody>
+        </table>
+      </div>
+      <div class="alerts" id="safeNotes" role="status" aria-live="polite"></div>
     </div>
 
     <div class="sub-panel">
@@ -454,6 +536,38 @@ penalty risk = (federal tax − paid) > $1,000 and still below the target</div>
   </p>
 </section>
 
+<section class="section wrap" id="compare">
+  <h2>LoodaTools vs the 22% flat default and the IRS estimator</h2>
+  <p>
+    Three tools answer three different questions. Payroll always withholds something; the IRS estimator works out a
+    federal annual figure from what you type in; this page prices the equity slice against what payroll actually
+    kept, then converts the difference into the two numbers a payroll system accepts: a per-paycheck Step 4(c)
+    amount and a quarterly installment.
+  </p>
+  <div class="table-wrap">
+    <table aria-label="LoodaTools compared with the 22% flat default and the IRS withholding estimator">
+      <thead><tr><th scope="col">Question</th><th scope="col">22% flat default (payroll)</th><th scope="col">IRS Tax Withholding Estimator</th><th scope="col">LoodaTools</th></tr></thead>
+      <tbody>
+        <tr><td>Tax on the equity</td><td>22% flat, 37% above $1M</td><td>Your bracket on the annual income you estimate</td><td>Your bracket, the Social Security cap, additional Medicare, NIIT on the gain and your state rate, applied to the equity slice</td></tr>
+        <tr class="hot"><td>Output</td><td>Nothing — it just withholds</td><td>An annual federal figure to withhold</td><td>W-4 Step 4(c) per remaining paycheck, plus the catch-up for an installment already due</td></tr>
+        <tr><td>Safe harbor</td><td>Not modelled</td><td>90% current versus prior-year</td><td>Both lines shown, which one governs, and the $1,000 de minimis</td></tr>
+        <tr><td>Deadline view</td><td>None</td><td>Annual</td><td>Four installments with the cumulative amount wanted by each date</td></tr>
+        <tr><td>State tax</td><td>The state supplemental rate only</td><td>Federal only</td><td>State supplemental rate withheld against your marginal rate owed</td></tr>
+        <tr><td>Sources shown</td><td>Payroll software</td><td>IRS forms</td><td>Statute, Rev. Proc. and form numbers beside every constant</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="src">
+    Official sources behind the comparison:
+    <a href="https://www.irs.gov/publications/p15">IRS Publication 15, Circular E</a> ·
+    <a href="https://www.irs.gov/forms-pubs/about-form-w-4">Form W-4 and its Step 4(c) instructions</a> ·
+    <a href="https://www.law.cornell.edu/uscode/text/26/6654">26 U.S.C. §6654 (safe harbor and de minimis)</a> ·
+    <a href="https://www.irs.gov/forms-pubs/about-form-2210">Form 2210 and Schedule AI</a> ·
+    <a href="https://www.irs.gov/publications/p505">IRS Publication 505</a> ·
+    <a href="https://www.irs.gov/individuals/tax-withholding-estimator">IRS Tax Withholding Estimator</a>
+  </p>
+</section>
+
 <section class="section wrap faq" id="faq">
   <h2>Frequently asked questions</h2>
   <details><summary>Why is only 22% withheld when my RSUs vest?</summary>
@@ -472,6 +586,12 @@ penalty risk = (federal tax − paid) > $1,000 and still below the target</div>
     <p>Many plans sell a slice of the vested shares to cover withholding, which is why your share count is lower than the grant. If your plan withholds at 22% and you are in the 32% bracket, that slice is too small. Selling more shares in the same year adds capital gain or loss of its own, so compare the after-tax cash rather than the share count, and remember that a same-day sale of newly vested shares is usually a small gain or loss.</p></details>
   <details><summary>Does the calculator include state tax?</summary>
     <p>Yes, as a flat marginal rate you can edit, with the statutory supplemental rate pre-filled for California at 10.23% on stock options and bonuses, New York at 11.70%, and zero for Washington, Texas and Florida. Real state tax is graduated, and New York City and Yonkers add local tax, so move the marginal rate to your own bracket if you know it.</p></details>
+  <details><summary>How do I turn the gap into a W-4 Step 4(c) amount?</summary>
+    <p>Divide the shortfall by the paychecks you have left. In the worked example the safe-harbor target is $55,906 with $48,000 already paid, so $7,906 remains across twelve paychecks: $659 on Form W-4 Step 4(c). Withholding is treated as paid evenly through the year, which is why an entry made in December still repairs the earlier quarters, and why it works as well as an estimated payment.</p></details>
+  <details><summary>What if I already missed a quarterly deadline?</summary>
+    <p>Each installment wants 25% of the required annual payment by its own date — April 15, June 15, September 15 and January 15. If the deadlines that have passed are short, the catch-up is the gap divided by the paychecks left, which is a larger per-paycheck figure than the year-end plan. The annualised income installment method on Form 2210 Schedule AI can also reduce a quarter in which the equity income had not yet arrived.</p></details>
+  <details><summary>When is the safe harbor 110% instead of 100%?</summary>
+    <p>When last year's AGI was above $150,000, or $75,000 for a married person filing separately, the prior-year safe harbor becomes 110% of last year's tax. The target is the smaller of that figure and 90% of this year's tax, so a year with a large vest can still use the prior-year line. This page shows both lines and names which one governs.</p></details>
   <details><summary>How do I avoid the Form 2210 penalty?</summary>
     <p>Meet the IRC 6654 safe harbor: withholding plus timely estimated payments of at least 90% of this year's total tax or 100% of last year's total tax (110% when last year's AGI was above $150,000, or $75,000 for a married person filing separately). There is also a de minimis rule — if the balance due after withholding is under $1,000, no penalty applies. The calculator shows the safe-harbor target and the gap your employer's 22% withholding leaves.</p>
   </details>
@@ -574,8 +694,9 @@ penalty risk = (federal tax − paid) > $1,000 and still below the target</div>
     FICA and additional Medicare, the 3.8% net investment income tax, a flat state rate and the IRC 6654 safe
     harbor. It does not model the alternative minimum tax, the aggregate withholding method your payroll may use
     instead of the flat rate, state estimated-payment rules, local taxes, the sale of shares in a later year, or
-    your plan's own sell-to-cover mechanics. Your Form W-2, Form 3921, Form 3922 and your payroll department are
-    the authority on what was actually withheld.
+    your plan's own sell-to-cover mechanics. The installment check assumes every payment made so far arrived by the
+    latest deadline; a payment that missed its own date is tested separately on Form 2210. Your Form W-2, Form 3921,
+    Form 3922 and your payroll department are the authority on what was actually withheld.
   </p>
   <p>© LoodaTools · <a href="https://loodatools.com/">all calculators</a> · <a href="https://loodatools.com/privacy.html">privacy</a></p>
 </footer>
@@ -584,7 +705,7 @@ penalty risk = (federal tax − paid) > $1,000 and still below the target</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <canvas id="exportCanvas" width="1080" height="1350" aria-hidden="true"></canvas>
 
-<script src="engine.js?v=20261216b"></script>
-<script src="app.js?v=20261216b"></script>
+<script src="engine.js?v=20261217a"></script>
+<script src="app.js?v=20261217a"></script>
 </body>
 </html>

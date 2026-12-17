@@ -170,3 +170,15 @@ footer a{color:var(--muted)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 canvas#exportCanvas{position:absolute;left:-9999px;top:0}
 @media print{.topbar,.actions,.toast{display:none}}
+
+/* Step 4(c) card + quarterly safe harbor verdict */
+.s4c{display:grid;gap:14px;grid-template-columns:1fr;margin:6px 0 10px}
+@media(min-width:640px){.s4c{grid-template-columns:1fr 1fr}}
+.s4c > div{background:var(--surface2);border:1px solid var(--line);border-radius:13px;padding:12px 14px;min-width:0}
+.s4c-label{margin:0 0 2px;font-size:12px;font-weight:750;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.s4c-big{margin:0;font-size:clamp(24px,4vw,32px);font-weight:850;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.s4c .hint{margin:4px 0 0}
+
+/* payments-already-made block */
+.pay-block{border-top:1px solid var(--line);margin-top:16px;padding-top:12px}
+.pay-title{font-size:13px;font-weight:750;letter-spacing:.03em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}

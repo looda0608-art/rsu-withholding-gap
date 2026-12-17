@@ -24,7 +24,8 @@
       esppType: $("esppType").value, state: $("state").value,
       stateWh: n("stateWh") / 100, stateRate: n("stateRate") / 100, whRate: n("whRate") / 100,
       vestFreq: n("vestFreq"), priorTax: n("priorTax"), priorAGI: n("priorAGI"),
-      paid: n("paid"), paychecks: n("paychecks"), itemized: n("itemized")
+      paid: n("paid"), paychecks: n("paychecks"), itemized: n("itemized"),
+      installmentsDue: +$("installmentsDue").value
     };
   }
 
@@ -111,6 +112,50 @@
     rows += '<tr class="total"><td>Tax surprise gap</td><td class="num">' + money(r.gap) +
       '</td><td class="num">' + (r.equity.total > 0 ? pct(r.gapRate) : "—") + "</td></tr>";
     $("tbody").innerHTML = rows;
+
+    /* ---- W-4 Step 4(c) card and the quarterly verdict ------------------- */
+    var sh = r.safeHarbor;
+    $("s4cBig").textContent = money(r.plan.perPaycheck);
+    $("s4cSub").textContent = "across the " + r.plan.paychecks + " paychecks left: " + money(sh.stillToPay) +
+      " still to pay to reach " + money(sh.target) + ".";
+    $("s4cCatch").textContent = money(r.plan.step4cCatchUp);
+    $("s4cCatchSub").textContent = sh.gapNow > 0.5
+      ? money(sh.gapNow) + " short of the " + money(sh.requiredNow) + " wanted by the last deadline."
+      : "No catch-up needed: the deadlines already passed are covered.";
+    $("s4cNote").textContent = "Step 4(c) is the additional amount withheld from every remaining paycheck. Withholding " +
+      "counts as paid evenly through the year, so an entry made now still repairs the earlier quarters; an estimated " +
+      "payment works the same way. Enter the figure on Form W-4 Step 4(c) and give it to payroll before the last pay date.";
+
+    $("safeVerdict").textContent = "The target is " + money(sh.target) + " — the smaller of 90% of this year's " +
+      "federal tax (" + money(sh.ninetyPercent) + ") and " + Math.round(sh.priorPct * 100) + "% of last year's (" +
+      money(sh.priorYear) + "), so the " + sh.governing.label + " rule governs. With " + money(sh.paid) + " in, " +
+      (sh.stillToPay > 0.5 ? money(sh.stillToPay) + " is still missing." : "the target is already met.");
+
+    $("qBody").innerHTML = sh.quarters.map(function (q) {
+      var st = q.status === "met" ? "Met" : q.status === "short" ? "Short" : "Upcoming";
+      return "<tr><td>" + q.label + "</td><td class=\"num\">" + q.due + '</td><td class="num">' + money(q.cumulative) +
+        '</td><td class="num">' + (q.paid === null ? "—" : money(q.paid)) +
+        '</td><td class="num">' + (q.status === "short" ? money(q.shortfall) : "—") +
+        '</td><td class="num">' + st + "</td></tr>";
+    }).join("");
+
+    var sq = [];
+    if (sh.gapNow > 0.5) {
+      sq.push({ kind: "warn", text: "An installment that has already fallen due is short by " + money(sh.gapNow) +
+        ". Add " + money(r.plan.step4cCatchUp) + " to each remaining paycheck, or send the " + money(sh.gapNow) +
+        " as an estimated payment with Form 1040-ES." });
+    }
+    sq.push({ kind: "info", text: "A later installment only counts if it is paid by its own date: " + money(sh.quarters[3].required) +
+      " by " + sh.quarters[3].due + " for the last one. The annualised income installment method on Form 2210 Schedule AI " +
+      "can lower a quarter in which the equity income had not arrived yet." });
+    var qbox = $("safeNotes");
+    qbox.innerHTML = "";
+    sq.forEach(function (w) {
+      var d = document.createElement("div");
+      d.className = "alert " + w.kind;
+      d.innerHTML = '<span class="ico" aria-hidden="true">' + (w.kind === "warn" ? "!" : "i") + "</span><span>" + w.text + "</span>";
+      qbox.appendChild(d);
+    });
 
     $("planBody").innerHTML =
       "<tr><td>1040-ES payment each quarter, to reach the safe harbor</td><td class=\"num\"><strong>" + money(r.plan.perQuarter) + "</strong></td></tr>" +
@@ -259,7 +304,7 @@
 
   /* ------------------------------------------------------------- url + copy */
   var URL_FIELDS = ["salary", "rsu", "vestFreq", "nso", "espp", "esppType", "state", "stateWh", "stateRate",
-    "whRate", "priorTax", "priorAGI", "paid", "paychecks", "itemized"];
+    "whRate", "priorTax", "priorAGI", "paid", "paychecks", "itemized", "installmentsDue"];
 
   function buildUrl() {
     var q = new URLSearchParams();
@@ -300,7 +345,7 @@
 
   /* ------------------------------------------------------------------ wiring */
   ["salary", "rsu", "nso", "espp", "esppType", "vestFreq", "priorTax", "priorAGI", "paid", "paychecks",
-    "itemized", "stateWh", "stateRate", "whRate"].forEach(function (f) {
+    "itemized", "stateWh", "stateRate", "whRate", "installmentsDue"].forEach(function (f) {
       var el = $(f);
       el.addEventListener("input", render);
       el.addEventListener("change", render);
