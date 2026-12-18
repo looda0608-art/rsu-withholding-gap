@@ -792,6 +792,24 @@ penalty risk = (federal tax − paid) > $1,000 and still below the target</div>
 </section>
 
 <section class="wrap">
+<!-- looda:basis -->
+<details class="basis">
+  <summary><span>Method, basis date and change log</span><span class="b-sub">Tax year 2026–2027 · basis 2026-12-18</span></summary>
+  <div class="basis-b">
+<p><span class="b-k">What it uses</span>Equity income is withheld at the 22% supplemental rate by default, but it stacks on top of salary, so the marginal rate on the equity slice is usually higher. The tool recomputes the true tax on RSU, NSO and ESPP income with the 2026/2027 brackets, adds state withholding at your rate, and compares it with what was actually withheld.</p>
+<p><span class="b-k">Core formulas</span>The gap is the difference between the tax the equity slice really attracts and the flat rate withheld; the safe harbor is the amount of payments that avoids an underpayment penalty.</p>
+<span class="b-f">True tax on equity = tax(salary + equity) − tax(salary)
+Withheld = equity × (federal supplemental 22% + state rate)
+Gap = true tax − withheld
+Safe harbor = min(90% of this year's tax, 110% of last year's) − paid so far</span>
+<p><span class="b-k">Worked example</span>Defaults — $220,000 salary, $120,000 RSU vesting quarterly, CA, 22% federal and 10.23% state withholding — show true tax on the equity of $46,266 (34.3%), withheld $42,004, a safe-harbor target of $55,906 and $7,906 still to pay.</p>
+<p><span class="b-k">Official sources</span><a href="https://www.irs.gov/publications/p525" target="_blank" rel="noopener nofollow">IRS Publication 525 — supplemental wages</a> · <a href="https://www.irs.gov/forms-pubs/about-form-1040-es" target="_blank" rel="noopener nofollow">Form 1040-ES (safe harbor)</a> · <a href="https://www.irs.gov/publications/p15" target="_blank" rel="noopener nofollow">IRS Publication 15 (Circular E)</a></p>
+<ul class="b-hist"><li><time datetime="2026-12-18">2026-12-18</time>Method and change-log block added; W-4 handoff added</li><li><time datetime="2026-12-17">2026-12-17</time>"About this tool" block added</li><li><time datetime="2026-12-16">2026-12-16</time>Calculator published</li></ul>
+  </div>
+</details>
+<!-- /looda:basis -->
+
+
 <!-- eat:start -->
 <aside class="eat" aria-label="About this tool">
   <p class="eat-row"><span class="eat-tag">About this tool</span><span><b>Publisher</b> <a href="/about.html">LoodaTools</a></span><span><b>Last reviewed</b> <time datetime="2026-12-17">2026-12-17</time></span><span><b>Sources</b> IRS · CMS · US DOL public materials</span></p>
@@ -801,6 +819,11 @@ penalty risk = (federal tax − paid) > $1,000 and still below the target</div>
 <!-- eat:end -->
 
 </section>
+
+
+<!-- looda:recent -->
+<div class="lrec" id="looda-recent" data-looda-recent hidden></div>
+<!-- /looda:recent -->
 
 <footer class="wrap">
   <p>
@@ -830,5 +853,9 @@ penalty risk = (federal tax − paid) > $1,000 and still below the target</div>
 
 <script src="engine.js?v=20261217d"></script>
 <script src="app.js?v=20261217d"></script>
+<!-- looda:cfg -->
+<script>window.LOODA_PAGE={"key":"rsu-withholding-gap","name":"RSU 원천징수 갭 계산기","name_en":"RSU withholding gap","group":"미국 급여·근로","next":{"href":"/schedule-1a-w4/","anchor":"dl.stats","label":"원천징수 갭을 W-4에 반영하기","label_en":"Put the withholding gap into a W-4"}};</script>
+<script src="/assets/looda-ux.js?v=20261218" defer></script>
+<!-- /looda:cfg -->
 </body>
 </html>

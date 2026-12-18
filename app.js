@@ -325,10 +325,10 @@
     q.set("year", radioValue("year"));
     q.set("status", radioValue("status"));
     URL_FIELDS.forEach(function (f) { q.set(f, $(f).value); });
-    return location.origin + location.pathname + "?" + q.toString();
+    return location.origin + location.pathname + "#" + q.toString();
   }
   function loadUrl() {
-    var q = new URLSearchParams(location.search);
+    var q = new URLSearchParams((location.hash || '').replace(/^#/, '') || location.search);
     if (![...q.keys()].length) return;
     if (q.get("year")) setRadio("year", q.get("year"));
     if (q.get("status")) setRadio("status", q.get("status"));
