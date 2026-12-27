@@ -171,12 +171,16 @@
     var installmentsDue = clamp(num(inp.installmentsDue, 3), 0, 4);
 
     var equityOrd = rsu + nso + split.ordinary;
+    /* Statutory ESPP (§423) income is taxable compensation but is neither FICA wages
+       (IRC §3121(a)(22)) nor subject to income tax withholding (IRC §421(b), §423(c)). */
+    var payrollOrd = rsu + nso;
     var equityGain = split.capital;
     var equityTotal = equityOrd + equityGain;
 
     var ded = Math.max(Y.std[status], itemized);
     var wagesBefore = salary;
     var wagesAfter = salary + equityOrd;
+    var ficaWagesAfter = salary + payrollOrd;
     var taxableSalary = Math.max(0, salary - ded);
     var taxableTotal = Math.max(0, salary + equityOrd + equityGain - ded);
     var ordTaxableTotal = Math.max(0, taxableTotal - equityGain);
@@ -189,12 +193,12 @@
 
     /* payroll taxes on the equity slice */
     var ssBase = Y.ssBase;
-    var ssWages = Math.max(0, Math.min(wagesAfter, ssBase) - Math.min(wagesBefore, ssBase));
+    var ssWages = Math.max(0, Math.min(ficaWagesAfter, ssBase) - Math.min(wagesBefore, ssBase));
     var ficaSS = ssWages * 0.062;
-    var ficaMed = equityOrd * 0.0145;
+    var ficaMed = payrollOrd * 0.0145;
     var fica = ficaSS + ficaMed;
     var addlThresh = threshold(ADDL_MED, status);
-    var addlMed = Math.max(0, wagesAfter - Math.max(wagesBefore, addlThresh)) * 0.009;
+    var addlMed = Math.max(0, ficaWagesAfter - Math.max(wagesBefore, addlThresh)) * 0.009;
 
     var magi = wagesAfter + equityGain;
     var niit = Math.min(equityGain, Math.max(0, magi - threshold(NIIT, status))) * 0.038;
@@ -204,8 +208,8 @@
     var trueTax = fed + fica + addlMed + niit + stateTax;
 
     /* what payroll actually sends in */
-    var fedWH = whRate * Math.min(equityOrd, SUPP_CAP) + 0.37 * Math.max(0, equityOrd - SUPP_CAP);
-    var stateWithheld = equityOrd * stateWh;
+    var fedWH = whRate * Math.min(payrollOrd, SUPP_CAP) + 0.37 * Math.max(0, payrollOrd - SUPP_CAP);
+    var stateWithheld = payrollOrd * stateWh;
     var withheld = fedWH + stateWithheld + fica + addlMed;
 
     var gap = trueTax - withheld;

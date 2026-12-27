@@ -1,6 +1,6 @@
 # RSU Withholding Gap & Safe Harbor Calculator (2026)
 
-Your employer withholds 22% on RSU vesting, NSO exercise and ESPP disqualifying dispositions — but your real rate may be 24%, 32% or higher. This tool shows what the equity slice actually costs, the gap payroll left behind, the W-4 Step 4(c) amount that closes it, and the safe harbor that avoids the Form 2210 underpayment penalty.
+Your employer withholds 22% on RSU vesting and NSO exercise — and nothing at all on a statutory §423 ESPP sale — but your real rate may be 24%, 32% or higher. This tool shows what the equity slice actually costs, the gap payroll left behind, the W-4 Step 4(c) amount that closes it, and the safe harbor that avoids the Form 2210 underpayment penalty.
 
 **Live tool:** https://loodatools.com/rsu-withholding-gap/
 
@@ -33,7 +33,7 @@ IRC §3402(g) supplemental wage withholding; IRC §6654 and Form 2210 (including
 
 No sign-up, no account. Vest amounts, salaries and tax figures stay in the browser — nothing is uploaded or stored on a server. Estimates for education only — not tax advice.
 
-Part of [LoodaTools](https://loodatools.com/) — free, browser-local calculators and file tools. [English hub](https://loodatools.com/en/) · [한국어 허브](https://loodatools.com/) · [About](https://loodatools.com/about.html) · [Privacy](https://loodatools.com/privacy.html)
+Part of [LoodaTools](https://loodatools.com/) — free, browser-local calculators and file tools. [English hub](https://loodatools.com/en/) · [한국어 허브](https://loodatools.com/) · [About](https://loodatools.com/about/) · [Privacy](https://loodatools.com/privacy/)
 
 ## Related calculators
 

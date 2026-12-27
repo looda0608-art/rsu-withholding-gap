@@ -82,7 +82,7 @@
           "name": "Why is only 22% withheld when my RSUs vest?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "RSU vesting, non-qualified option spread and ESPP disqualifying-disposition income are supplemental wages. Employers may withhold federal income tax on them at a flat 22% instead of the rate your bracket implies, which is a safe simplification for payroll and a problem for anyone in the 24% bracket or above. The difference is not lost, it is deferred into an April balance due."
+            "text": "RSU vesting and the non-qualified option spread are supplemental wages. Employers may withhold federal income tax on them at a flat 22% instead of the rate your bracket implies, which is a safe simplification for payroll and a problem for anyone in the 24% bracket or above. Statutory ESPP income is the exception: no income tax is withheld on a section 423 ESPP sale (IRC 421(b), 423(c)), so the whole ordinary piece lands in the April balance. The difference is not lost, it is deferred into an April balance due."
           }
         },
         {
@@ -146,7 +146,7 @@
           "name": "How do I turn the gap into a W-4 Step 4(c) amount?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Divide the shortfall by the paychecks you have left. In the worked example the safe-harbor target is $55,906 with $48,000 already paid, so $7,906 remains across twelve paychecks: $659 on Form W-4 Step 4(c). Withholding is treated as paid evenly through the year, which is why an entry made in December still repairs the earlier quarters, and why it works as well as an estimated payment."
+            "text": "Divide the shortfall by the paychecks you have left. In the worked example the safe-harbor target is $55,887 with $48,000 already paid, so $7,887 remains across twelve paychecks: $657 on Form W-4 Step 4(c). Withholding is treated as paid evenly through the year, which is why an entry made in December still repairs the earlier quarters, and why it works as well as an estimated payment."
           }
         },
         {
@@ -178,7 +178,7 @@
           "name": "Why is FICA never part of the April gap?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Because payroll withholds it in full at the moment of vest or exercise — 6.2% of Social Security wages up to the annual wage base, 1.45% of Medicare wages and the 0.9% additional Medicare once the $200,000 / $250,000 / $125,000 line is crossed. There is no elective rate to under-withhold, so Social Security and Medicare cannot create a balance due. Only income tax (federal and state) and the 3.8% surtax on the gain can."
+            "text": "Because payroll withholds it in full at the moment of vest or exercise — 6.2% of Social Security wages up to the annual wage base, 1.45% of Medicare wages and the 0.9% additional Medicare once the $200,000 / $250,000 / $125,000 line is crossed. There is no elective rate to under-withhold, so Social Security and Medicare cannot create a balance due. Only income tax (federal and state) and the 3.8% surtax on the gain can. One exception: statutory ESPP income is not FICA wages (IRC 3121(a)(22)), so no Social Security or Medicare is withheld on an ESPP sale either."
           }
         },
         {
@@ -283,11 +283,13 @@ document.addEventListener('DOMContentLoaded',apply);window.addEventListener('loa
   <p class="lede">
     <strong>Short answer:</strong> close the gap through extra paycheck withholding on Form W-4 Step 4(c), not by
     selling more shares. If 22% supplemental withholding leaves you short of safe harbor, divide the shortfall by
-    remaining paychecks ($659 a paycheck in the worked example below) and check each quarterly installment deadline.
+    remaining paychecks ($657 a paycheck in the worked example below) and check each quarterly installment deadline.
   </p>
   <p class="lede">
-    RSU vesting, option exercise and ESPP income arrive as supplemental wages, and most employers withhold a flat
-    22% of federal income tax on them. If you are in the 24%, 32% or 35% bracket, that leaves a gap that turns up
+    RSU vesting and option exercise arrive as supplemental wages, and most employers withhold a flat 22% of
+    federal income tax on them. A section 423 ESPP sale is the exception: statutory ESPP income carries no income
+    tax withholding and no FICA (IRC §3121(a)(22), §421(b), §423(c)), so its ordinary piece lands in April. If you
+    are in the 24%, 32% or 35% bracket, that leaves a gap that turns up
     as an April balance due and, once it is large enough, a Form 2210 underpayment penalty. This page prices the
     gap with the whole stack — brackets, the Social Security cap, additional Medicare, the 3.8% surtax and state
     tax — and hands you the safe-harbor number that stops the penalty.
@@ -637,20 +639,22 @@ capital gain piece      = 85% of a qualifying ESPP gain, 0% if disqualifying</di
   <p>
     RSU vesting value and the NSO spread are wages in full. A qualifying ESPP gain is split here as roughly 15%
     ordinary income and 85% long-term gain; a disqualifying sale is treated as ordinary income in full, which is
-    what happens when the shares are sold straight after purchase.
+    what happens when the shares are sold straight after purchase. Statutory ESPP income is taxable compensation
+    but is neither FICA wages (IRC §3121(a)(22)) nor subject to income tax withholding (IRC §421(b), §423(c)),
+    so payroll sends in nothing on the ESPP piece.
   </p>
 
   <h3>2 · The tax on that slice</h3>
   <div class="formula">federal income tax = ordinary tax(wages + equity − deduction) − ordinary tax(wages − deduction)
                    + 0/15/20% on the capital-gain piece stacked on top
-FICA            = 6.2% up to the wage base + 1.45% on everything
-additional Medicare = 0.9% of wages above $200,000 / $250,000 / $125,000
+FICA            = 6.2% up to the wage base + 1.45% on RSU + NSO only (ESPP is not FICA wages, §3121(a)(22))
+additional Medicare = 0.9% of RSU + NSO wages above $200,000 / $250,000 / $125,000
 NIIT            = 3.8% of the lesser of the gain or MAGI above the same lines
 state tax       = equity × your marginal state rate</div>
 
   <h3>3 · What payroll withheld</h3>
-  <div class="formula">federal = 22% × equity up to $1,000,000 + 37% × the excess
-state   = equity × the state supplemental rate (10.23% CA, 11.70% NY, 0% WA/TX/FL)
+  <div class="formula">federal = 22% × (RSU + NSO) up to $1,000,000 + 37% × the excess   (no withholding on statutory ESPP income)
+state   = (RSU + NSO) × the state supplemental rate (10.23% CA, 11.70% NY, 0% WA/TX/FL)
 FICA and additional Medicare withheld are counted as paid</div>
 
   <h3>4 · Safe harbor</h3>
@@ -678,8 +682,8 @@ penalty risk = (federal tax − paid) > $1,000 and still below the target</div>
       <tbody>
         <tr><td>When income arises</td><td>At vest (shares delivered)</td><td>At exercise</td><td>At sale, after 2 years from grant and 1 year from purchase</td><td>At sale, inside those holding periods</td></tr>
         <tr><td>Ordinary income</td><td>FMV at vest</td><td>FMV at exercise − strike</td><td>The smaller of the discount at grant/purchase or the actual gain</td><td>The whole gain</td></tr>
-        <tr><td>FICA (6.2% + 1.45% + 0.9%)</td><td>Yes, on the vest value</td><td>Yes, on the spread</td><td>Only on the ordinary piece</td><td>Yes, on the whole gain</td></tr>
-        <tr><td>Federal withholding</td><td>22% flat, or aggregate</td><td>22% flat, or aggregate</td><td>Generally none on the gain</td><td>Withheld on the ordinary piece</td></tr>
+        <tr><td>FICA (6.2% + 1.45% + 0.9%)</td><td>Yes, on the vest value</td><td>Yes, on the spread</td><td>No — statutory ESPP income is not FICA wages (IRC §3121(a)(22))</td><td>No — statutory ESPP income is not FICA wages (IRC §3121(a)(22))</td></tr>
+        <tr><td>Federal withholding</td><td>22% flat, or aggregate</td><td>22% flat, or aggregate</td><td>None at the sale (IRC §421(b), §423(c))</td><td>None at the sale (IRC §423(c)); reported on W-2</td></tr>
         <tr><td>Capital gain</td><td>FMV at vest → sale</td><td>FMV at exercise → sale</td><td>Sale − (purchase price + ordinary income)</td><td>None left</td></tr>
         <tr><td>NIIT 3.8%</td><td>On the later gain only</td><td>On the later gain only</td><td>On the long-term piece</td><td>Not on wage income</td></tr>
         <tr><td>Reporting</td><td>W-2 box 1</td><td>W-2 box 1</td><td>W-2 + Form 3922</td><td>W-2 + Form 3922</td></tr>
@@ -694,16 +698,16 @@ penalty risk = (federal tax − paid) > $1,000 and still below the target</div>
   <p>
     A married engineer in California, $220,000 of salary, $120,000 of RSUs vesting quarterly and $15,000 of
     long-term ESPP gain, tax year 2027. Ordinary equity income is $122,250 and the capital-gain piece is $12,750.
-    The true tax on the equity is <strong>$46,266</strong> — 34.3% of it: $28,711 of federal income tax at the
-    margin, $1,913 on the gain, $1,773 of Medicare, $830 of additional Medicare, $485 of net investment income
-    tax and $12,555 of California tax. Payroll keeps $26,895 federally and $12,506 in California, adds the payroll
-    taxes it withheld itself, and lands at <strong>$42,004</strong>. The gap is <strong>$4,262</strong>.
+    The true tax on the equity is <strong>$46,213</strong> — 34.2% of it: $28,711 of federal income tax at the
+    margin, $1,913 on the gain, $1,740 of Medicare, $810 of additional Medicare, $485 of net investment income
+    tax and $12,555 of California tax. Payroll keeps $26,400 federally and $12,276 in California, adds the payroll
+    taxes it withheld itself, and lands at <strong>$41,226</strong>. The gap is <strong>$4,987</strong>.
   </p>
   <p>
-    The safer question is the safe harbor. The year's federal tax is $62,117; 90% of that is $55,906 and 110% of
-    last year's $52,000 is $57,200, so the target is <strong>$55,906</strong>. With $48,000 already in, the
-    remaining <strong>$7,906</strong> covers the penalty: four quarterly payments of $1,976, or $659 more withheld
-    from each of the twelve remaining paychecks through a W-4 Step 4(c) entry. Without it, the $14,117 balance
+    The safer question is the safe harbor. The year's federal tax is $62,097; 90% of that is $55,887 and 110% of
+    last year's $52,000 is $57,200, so the target is <strong>$55,887</strong>. With $48,000 already in, the
+    remaining <strong>$7,887</strong> covers the penalty: four quarterly payments of $1,972, or $657 more withheld
+    from each of the twelve remaining paychecks through a W-4 Step 4(c) entry. Without it, the $14,097 balance
     due exceeds the $1,000 de minimis line and the penalty clock starts.
   </p>
   <p>
@@ -751,7 +755,7 @@ penalty risk = (federal tax − paid) > $1,000 and still below the target</div>
 <section class="section wrap faq" id="faq">
   <h2>Frequently asked questions</h2>
   <details><summary>Why is only 22% withheld when my RSUs vest?</summary>
-    <p>RSU vesting, non-qualified option spread and ESPP disqualifying-disposition income are supplemental wages. Employers may withhold federal income tax on them at a flat 22% instead of the rate your bracket implies, which is a safe simplification for payroll and a problem for anyone in the 24% bracket or above. The difference is not lost, it is deferred into an April balance due.</p></details>
+    <p>RSU vesting and the non-qualified option spread are supplemental wages. Employers may withhold federal income tax on them at a flat 22% instead of the rate your bracket implies, which is a safe simplification for payroll and a problem for anyone in the 24% bracket or above. Statutory ESPP income is the exception: no income tax is withheld on a section 423 ESPP sale (IRC §421(b), §423(c)), so the whole ordinary piece lands in the April balance. The difference is not lost, it is deferred into an April balance due.</p></details>
   <details><summary>When does the mandatory 37% rate apply?</summary>
     <p>Above $1,000,000 of supplemental wages in a calendar year the employer must withhold at 37% on the excess, whether or not you filed a W-4 claiming exemption. Below that line the 22% flat rate is optional, and many employers use aggregate withholding instead, which can land anywhere between your bracket and the flat rate.</p></details>
   <details><summary>What exactly is the safe harbor?</summary>
@@ -767,7 +771,7 @@ penalty risk = (federal tax − paid) > $1,000 and still below the target</div>
   <details><summary>Does the calculator include state tax?</summary>
     <p>Yes, as a flat marginal rate you can edit, with the statutory supplemental rate pre-filled for California at 10.23% on stock options and bonuses, New York at 11.70%, and zero for Washington, Texas and Florida. Real state tax is graduated, and New York City and Yonkers add local tax, so move the marginal rate to your own bracket if you know it.</p></details>
   <details><summary>How do I turn the gap into a W-4 Step 4(c) amount?</summary>
-    <p>Divide the shortfall by the paychecks you have left. In the worked example the safe-harbor target is $55,906 with $48,000 already paid, so $7,906 remains across twelve paychecks: $659 on Form W-4 Step 4(c). Withholding is treated as paid evenly through the year, which is why an entry made in December still repairs the earlier quarters, and why it works as well as an estimated payment.</p></details>
+    <p>Divide the shortfall by the paychecks you have left. In the worked example the safe-harbor target is $55,887 with $48,000 already paid, so $7,887 remains across twelve paychecks: $657 on Form W-4 Step 4(c). Withholding is treated as paid evenly through the year, which is why an entry made in December still repairs the earlier quarters, and why it works as well as an estimated payment.</p></details>
   <details><summary>What if I already missed a quarterly deadline?</summary>
     <p>Each installment wants 25% of the required annual payment by its own date — April 15, June 15, September 15 and January 15. If the deadlines that have passed are short, the catch-up is the gap divided by the paychecks left, which is a larger per-paycheck figure than the year-end plan. The annualised income installment method on Form 2210 Schedule AI can also reduce a quarter in which the equity income had not yet arrived.</p></details>
   <details><summary>When is the safe harbor 110% instead of 100%?</summary>
@@ -775,7 +779,7 @@ penalty risk = (federal tax − paid) > $1,000 and still below the target</div>
   <details><summary>Is the $1,000,000 line per vest or per year?</summary>
     <p>Per calendar year, per employer. The mandatory 37% applies to the amount by which <em>cumulative</em> supplemental wages from one employer (including all businesses under common control and payments made by an agent) exceed $1,000,000 in the year, so earlier vests and bonuses count toward the line and only the excess is at 37%. Enter the year's total equity income from that employer, not a single vest. Two separate employers each get their own $1,000,000 line, and a second employer's payroll cannot see the first employer's supplemental wages.</p></details>
   <details><summary>Why is FICA never part of the April gap?</summary>
-    <p>Because payroll withholds it in full at the moment of vest or exercise — 6.2% of Social Security wages up to the annual wage base, 1.45% of Medicare wages and the 0.9% additional Medicare once the $200,000 / $250,000 / $125,000 line is crossed. There is no elective rate to under-withhold, so Social Security and Medicare cannot create a balance due. Only income tax (federal and state) and the 3.8% surtax on the gain can. The breakdown table separates the two so the gap is not misread as a payroll-tax problem.</p></details>
+    <p>Because payroll withholds it in full at the moment of vest or exercise — 6.2% of Social Security wages up to the annual wage base, 1.45% of Medicare wages and the 0.9% additional Medicare once the $200,000 / $250,000 / $125,000 line is crossed. There is no elective rate to under-withhold, so Social Security and Medicare cannot create a balance due. Only income tax (federal and state) and the 3.8% surtax on the gain can. One exception: statutory ESPP income is not FICA wages (IRC §3121(a)(22)), so no Social Security or Medicare is withheld on an ESPP sale either. The breakdown table separates the two so the gap is not misread as a payroll-tax problem.</p></details>
   <details><summary>How do I avoid the Form 2210 penalty?</summary>
     <p>Meet the IRC 6654 safe harbor: withholding plus timely estimated payments of at least 90% of this year's total tax or 100% of last year's total tax (110% when last year's AGI was above $150,000, or $75,000 for a married person filing separately). There is also a de minimis rule — if the balance due after withholding is under $1,000, no penalty applies. The calculator shows the safe-harbor target and the gap your employer's 22% withholding leaves.</p>
   </details>
@@ -797,13 +801,13 @@ penalty risk = (federal tax − paid) > $1,000 and still below the target</div>
 <details class="basis">
   <summary><span>Method, basis date and change log</span><span class="b-sub">Tax year 2026–2027 · basis 2026-12-18</span></summary>
   <div class="basis-b">
-<p><span class="b-k">What it uses</span>Equity income is withheld at the 22% supplemental rate by default, but it stacks on top of salary, so the marginal rate on the equity slice is usually higher. The tool recomputes the true tax on RSU, NSO and ESPP income with the 2026/2027 brackets, adds state withholding at your rate, and compares it with what was actually withheld.</p>
+<p><span class="b-k">What it uses</span>RSU and NSO income is withheld at the 22% supplemental rate by default (statutory ESPP income is not withheld at all), but it stacks on top of salary, so the marginal rate on the equity slice is usually higher. The tool recomputes the true tax on RSU, NSO and ESPP income with the 2026/2027 brackets, adds state withholding at your rate, and compares it with what was actually withheld.</p>
 <p><span class="b-k">Core formulas</span>The gap is the difference between the tax the equity slice really attracts and the flat rate withheld; the safe harbor is the amount of payments that avoids an underpayment penalty.</p>
 <span class="b-f">True tax on equity = tax(salary + equity) − tax(salary)
 Withheld = equity × (federal supplemental 22% + state rate)
 Gap = true tax − withheld
 Safe harbor = min(90% of this year's tax, 110% of last year's) − paid so far</span>
-<p><span class="b-k">Worked example</span>Defaults — $220,000 salary, $120,000 RSU vesting quarterly, CA, 22% federal and 10.23% state withholding — show true tax on the equity of $46,266 (34.3%), withheld $42,004, a safe-harbor target of $55,906 and $7,906 still to pay.</p>
+<p><span class="b-k">Worked example</span>Defaults — $220,000 salary, $120,000 RSU vesting quarterly, CA, 22% federal and 10.23% state withholding — show true tax on the equity of $46,213 (34.2%), withheld $41,226, a safe-harbor target of $55,887 and $7,887 still to pay.</p>
 <p><span class="b-k">Official sources</span><a href="https://www.irs.gov/publications/p525" target="_blank" rel="noopener nofollow">IRS Publication 525 — supplemental wages</a> · <a href="https://www.irs.gov/forms-pubs/about-form-1040-es" target="_blank" rel="noopener nofollow">Form 1040-ES (safe harbor)</a> · <a href="https://www.irs.gov/publications/p15" target="_blank" rel="noopener nofollow">IRS Publication 15 (Circular E)</a></p>
 <ul class="b-hist"><li><time datetime="2026-12-18">2026-12-18</time>Method and change-log block added; W-4 handoff added</li><li><time datetime="2026-12-17">2026-12-17</time>"About this tool" block added</li><li><time datetime="2026-12-16">2026-12-16</time>Calculator published</li></ul>
   </div>
@@ -837,7 +841,7 @@ Safe harbor = min(90% of this year's tax, 110% of last year's) − paid so far</
     latest deadline; a payment that missed its own date is tested separately on Form 2210. Your Form W-2, Form 3921,
     Form 3922 and your payroll department are the authority on what was actually withheld.
   </p>
-  <p>© LoodaTools · <a href="https://loodatools.com/">all calculators</a> · <a href="https://loodatools.com/privacy.html">privacy</a></p>
+  <p>© LoodaTools · <a href="https://loodatools.com/">all calculators</a> · <a href="https://loodatools.com/about/">about</a> · <a href="https://loodatools.com/privacy/">privacy</a> · <a href="https://loodatools.com/terms/">terms</a> · <a href="https://loodatools.com/contact/">contact</a></p>
 </footer>
 
 <details class="updatelog">

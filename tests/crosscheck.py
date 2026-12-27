@@ -91,11 +91,14 @@ def compute(i):
         cg_tax(year, status, ord_taxable, espp_cap)
 
     before, after = salary, salary + eq_ord
+    # IRC §3121(a)(22): statutory ESPP (§423) income is not FICA wages
+    payroll_ord = rsu + nso
+    fica_after = salary + payroll_ord
     ss_base = SS_BASE[year]
-    ss_wages = max(0.0, min(after, ss_base) - min(before, ss_base))
-    fica = ss_wages * 0.062 + eq_ord * 0.0145
+    ss_wages = max(0.0, min(fica_after, ss_base) - min(before, ss_base))
+    fica = ss_wages * 0.062 + payroll_ord * 0.0145
     addl_thr = thr({"mfj": 250000, "mfs": 125000, "other": 200000}, status)
-    addl = max(0.0, after - max(before, addl_thr)) * 0.009
+    addl = max(0.0, fica_after - max(before, addl_thr)) * 0.009
     magi = after + espp_cap
     niit = min(espp_cap, max(0.0, magi - thr(NIIT, status))) * 0.038
     st_wh, st_rate = STATE[i.get("state", "CA")]
@@ -103,8 +106,9 @@ def compute(i):
     true_tax = fed + fica + addl + niit + state_tax
 
     wh_rate = i.get("whRate", 0.22)
-    fed_wh = wh_rate * min(eq_ord, 1000000) + 0.37 * max(0.0, eq_ord - 1000000)
-    state_wh = eq_ord * st_wh
+    # IRC §421(b) / §423(c): no income tax withholding on statutory ESPP income
+    fed_wh = wh_rate * min(payroll_ord, 1000000) + 0.37 * max(0.0, payroll_ord - 1000000)
+    state_wh = payroll_ord * st_wh
     withheld = fed_wh + state_wh + fica + addl
 
     total_fed = ordinary(year, status, ord_taxable) + cg_tax(year, status, ord_taxable, espp_cap) + niit + addl
